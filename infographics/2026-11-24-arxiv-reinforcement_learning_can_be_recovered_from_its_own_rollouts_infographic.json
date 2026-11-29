@@ -1,23 +1,23 @@
 {
-  "key_insight": "The paper’s central claim is that capabilities gained through reinforcement learning can be recovered from saved model rollouts—not just preserved in trained model weights. However, simply replaying the original RL training on archived rollouts is not enough.",
-  "problem_solved": "RL workflows typically discard generated rollouts after updates, leaving valuable training data unused. The paper investigates whether those archives retain enough information to recover the capabilities learned during RL.",
+  "key_insight": "RL-generated rollouts may retain recoverable knowledge, rather than serving only as disposable training data. The paper investigates recovering RL-acquired capabilities from these archived trajectories.",
+  "problem_solved": "RL typically discards rollouts after each update, leaving acquired knowledge in model weights. Can those saved rollouts instead support capability recovery without generating fresh training data?",
   "method": [
-    "Study archived model-generated rollouts as a source of knowledge acquired during RL post-training.",
-    "Test replaying the original RL algorithm on saved rollouts instead of generating fresh ones.",
-    "Investigate recovery beyond naive replay; the truncated abstract does not provide the proposed procedure or quantitative results."
+    "Treat archived, model-generated RL rollouts as a reusable source of training knowledge.",
+    "Investigate replaying the original RL algorithm on archived rather than freshly generated rollouts.",
+    "Examine the limitations of naive replay; the supplied abstract is truncated, so the proposed recovery method and results cannot be specified."
   ],
-  "impact": "Recovering capabilities from saved rollouts could make RL training data reusable and reduce dependence on fresh generation. The supplied excerpt does not establish the achievable compute savings or recovery performance.",
+  "impact": "If effective, rollout-based recovery could make expensive RL training data reusable and reduce dependence on fresh generation. Quantitative benefits cannot be assessed from the supplied excerpt.",
   "visual_elements": [
-    "Pipeline: model → generated rollouts → RL updates → improved model.",
-    "Branching diagram contrasting discarded rollouts with archived, reusable rollouts.",
-    "Comparison schematic: naive replay versus capability recovery, with the latter’s mechanism marked as unspecified.",
-    "Paired icons representing knowledge stored in model weights and in rollout archives."
+    "Pipeline diagram: model → rollouts → RL update → improved model.",
+    "Branching diagram contrasting discarded rollouts with archived rollouts reused for recovery.",
+    "Side-by-side illustration of knowledge stored in model weights versus training trajectories.",
+    "Comparison schematic: fresh-rollout RL, naive archived replay, and rollout-based recovery, with unavailable results clearly marked."
   ],
   "hashtags": [
     "#ReinforcementLearning",
     "#PostTraining",
-    "#ModelRollouts",
-    "#DataReuse",
+    "#RolloutReuse",
+    "#ModelTraining",
     "#MachineLearning"
   ],
   "model": "gpt-6.1-sol",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2611.33102v1"
     }
   ],
-  "generated_at": "2026-11-26T16:01:02.492964"
+  "generated_at": "2026-11-29T14:45:40.789191"
 }

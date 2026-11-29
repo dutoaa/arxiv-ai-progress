@@ -1,21 +1,21 @@
 {
-  "key_insight": "Diverse Alternative Reasoning Traces (DART) treats failed math solutions as starting points for finding better reasoning paths. It targets steps using position-weighted uncertainty rather than relying only on repeated independent attempts.",
-  "problem_solved": "For hard math problems, independent Monte Carlo sampling can rarely produce solutions whose final answers pass a verifier, limiting the accepted reasoning traces available for LLM post-training.",
+  "key_insight": "Diverse Alternative Reasoning Traces (DART) uses failed math solutions as starting points for exploring alternative reasoning paths. It aims to find useful training traces when independently sampled solutions rarely pass an answer verifier.",
+  "problem_solved": "Hard math problems can yield very few verifier-accepted solutions under independent Monte Carlo sampling, limiting the reasoning traces available for LLM post-training.",
   "method": [
     "Start with a rejected reasoning trace and split it into individual steps.",
-    "Rank the steps by position-weighted uncertainty to identify candidates for alternative reasoning.",
-    "Generate deliberately distinct alternatives; the supplied abstract is truncated before the full generation and selection procedure is described."
+    "Rank the steps using position-weighted uncertainty.",
+    "Generate deliberately distinct alternatives; the provided abstract is truncated before the remaining procedure is described."
   ],
-  "impact": "DART offers a targeted approach to mining training traces from difficult problems, potentially making failed attempts useful for mathematical reasoning post-training. The supplied excerpt does not report performance or efficiency results.",
+  "impact": "DART offers a targeted way to explore failed solutions rather than relying solely on repeated independent sampling. This could help practitioners collect training data for difficult math tasks, though the provided excerpt reports no measured gains.",
   "visual_elements": [
-    "Branching-path diagram: a rejected solution becomes the starting point for alternative reasoning routes.",
-    "Step-by-step trace heatmap showing position-weighted uncertainty scores.",
-    "Side-by-side workflow: independent Monte Carlo attempts versus DART's targeted alternatives.",
+    "Pipeline diagram: rejected trace → reasoning steps → uncertainty ranking → alternative paths.",
+    "Step-by-step trace heatmap showing position-weighted uncertainty.",
+    "Branching reasoning tree illustrating distinct alternatives to a failed path.",
     "Verifier gate icon distinguishing accepted and rejected final answers."
   ],
   "hashtags": [
+    "#LLMReasoning",
     "#MathematicalReasoning",
-    "#LargeLanguageModels",
     "#PostTraining",
     "#ReasoningTraces",
     "#DART"
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2611.34928v1"
     }
   ],
-  "generated_at": "2026-11-28T14:44:30.559616"
+  "generated_at": "2026-11-29T14:44:52.787009"
 }

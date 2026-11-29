@@ -1,24 +1,24 @@
 {
-  "key_insight": "PixelMatte adapts pretrained pixel-space diffusion transformers for image matting, avoiding the compression and reconstruction stages of latent diffusion that can lose fine detail.",
-  "problem_solved": "Image matting requires precise foreground opacity estimates, especially around hair, thin structures, and soft boundaries. Latent diffusion representations and VAE reconstruction can conflict with this need for high-frequency accuracy.",
+  "key_insight": "PixelMatte adapts pretrained pixel-space diffusion transformers for image matting, avoiding the compression and reconstruction steps that can blur fine details in latent diffusion models.",
+  "problem_solved": "Image matting requires precise foreground transparency estimates, especially around hair and delicate edges. Compressed latent representations and VAE reconstruction can struggle to preserve this high-frequency detail.",
   "method": [
-    "Build on pretrained diffusion transformers that operate in pixel space rather than a compressed latent space.",
-    "Adapt their learned generative priors to estimate foreground opacity for image matting.",
-    "Avoid latent-space compression and VAE reconstruction to better support fine-detail preservation."
+    "Build on pretrained pixel-space diffusion transformers to leverage learned generative priors.",
+    "Adapt these models for image matting directly in pixel space rather than through compressed latent representations.",
+    "Target fine boundary and transparency detail without relying on VAE-based reconstruction."
   ],
-  "impact": "The approach offers practitioners a way to transfer diffusion-model priors to precision-sensitive image editing tasks. The supplied abstract is truncated, so specific training details and measured performance gains cannot be confirmed.",
+  "impact": "PixelMatte offers a promising direction for practitioners seeking cleaner foreground extraction and compositing. The provided abstract is truncated, so specific training details and measured improvements cannot be confirmed.",
   "visual_elements": [
-    "Side-by-side pipeline diagram: latent diffusion with VAE encoding/decoding versus PixelMatte in pixel space.",
-    "Magnified hair or fur boundary illustrating the fine details that matting must preserve.",
-    "Input image → grayscale alpha matte → foreground composited onto a new background.",
-    "Transfer-learning diagram connecting a pretrained pixel-space diffusion transformer to image matting."
+    "Side-by-side pipeline diagram: latent diffusion with VAE encoding/decoding versus pixel-space diffusion.",
+    "Zoomed illustration of hair or thin-edge detail showing why matting needs pixel-level precision.",
+    "Input image → PixelMatte → grayscale alpha matte → composited image workflow.",
+    "Pretrained transformer icon connected to a fine-detail alpha matte, illustrating transfer of generative priors."
   ],
   "hashtags": [
     "#ImageMatting",
     "#PixelMatte",
     "#DiffusionTransformers",
-    "#ComputerVision",
-    "#GenerativeAI"
+    "#PixelSpaceDiffusion",
+    "#ComputerVision"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2611.34929v1"
     }
   ],
-  "generated_at": "2026-11-28T14:44:33.383093"
+  "generated_at": "2026-11-29T14:44:59.231750"
 }
