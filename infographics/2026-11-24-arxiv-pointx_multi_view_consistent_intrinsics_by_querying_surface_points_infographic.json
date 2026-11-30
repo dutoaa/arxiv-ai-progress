@@ -1,17 +1,17 @@
 {
-  "key_insight": "PointX predicts intrinsic scene properties at 3D surface points rather than individual image pixels, giving different views a shared surface-based decomposition.",
-  "problem_solved": "Separating material properties and lighting from images is ambiguous. Per-pixel methods can assign conflicting albedo, roughness, metallicity, normals, or irradiance to the same surface point across views.",
+  "key_insight": "PointX predicts scene intrinsics at 3D surface points rather than independently at image pixels, aiming to give the same physical point a consistent description across views.",
+  "problem_solved": "Separating material properties, surface orientation, and illumination from images is ambiguous. Per-pixel methods can assign conflicting intrinsic properties to the same surface point when seen from different viewpoints.",
   "method": [
-    "Encode multiple unposed images with a multi-view transformer.",
-    "Use a feed-forward model to predict intrinsics per 3D surface point instead of independently per pixel.",
-    "Anchor predictions to shared surface points to support consistency across viewpoints."
+    "Use a multi-view transformer to encode a set of unposed images.",
+    "Predict intrinsics per 3D surface point with a feed-forward model instead of decomposing each image independently.",
+    "Represent appearance through albedo, roughness, metallicity, surface normals, and irradiance. Further architectural details are unavailable in the truncated abstract."
   ],
-  "impact": "A surface-centered representation offers a way to reduce cross-view disagreement in material and lighting estimates, potentially benefiting inverse rendering and scene editing. The supplied abstract is truncated and does not include quantitative results.",
+  "impact": "Point-based prediction offers a way to make intrinsic scene estimates more coherent across viewpoints, potentially benefiting material reconstruction, relighting, and 3D content workflows. The provided abstract does not include quantitative results.",
   "visual_elements": [
-    "Several camera views linked to a single highlighted 3D surface point.",
-    "Side-by-side comparison of conflicting per-pixel predictions and a shared point-based prediction.",
+    "Side-by-side comparison: conflicting per-pixel predictions versus a shared prediction at one 3D surface point.",
     "Pipeline diagram: unposed images → multi-view transformer → surface-point intrinsic predictions.",
-    "Property icons or swatches for albedo, roughness, metallicity, normal, and irradiance."
+    "Material-property cards illustrating albedo, roughness, metallicity, normals, and irradiance.",
+    "Multi-view diagram with camera rays converging on the same surface point."
   ],
   "hashtags": [
     "#PointX",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2611.33157v1"
     }
   ],
-  "generated_at": "2026-11-29T14:45:37.400245"
+  "generated_at": "2026-11-30T17:46:49.612427"
 }

@@ -1,0 +1,38 @@
+{
+  "key_insight": "Sparse attention changes which tokens a query sees, so its positional encoding should change too. Native position reindexing aims to let distant interactions reuse positional representations associated with shorter, better-covered distances.",
+  "problem_solved": "Sparse attention limits the number of attended tokens but can retain very large original-sequence positional distances. Dense-attention positional encodings may handle these distances poorly because they were rarely or never encountered during training.",
+  "method": [
+    "Co-design positional distances with sparse attention rather than inherit dense-attention position handling unchanged.",
+    "Use native position reindexing to align positional representations with the sparse context.",
+    "Let long-range interactions share positional representations with short-range ones; implementation details are not available in the truncated abstract."
+  ],
+  "impact": "The approach targets a positional mismatch that can undermine sparse attention on long sequences. It suggests that practitioners should consider position handling alongside token-selection patterns; the provided excerpt does not report measured gains.",
+  "visual_elements": [
+    "Side-by-side attention grids showing dense versus sparse token connections.",
+    "A token timeline illustrating how a few selected keys can still span large original-sequence distances.",
+    "A conceptual before-and-after diagram showing long-range interactions mapped to shared short-range positional representations.",
+    "A training-coverage graphic contrasting familiar positional distances with rarely seen or unseen distances."
+  ],
+  "hashtags": [
+    "#SparseAttention",
+    "#PositionalEncoding",
+    "#LongContext",
+    "#Transformers",
+    "#AIResearch"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-11-27-arxiv-native_position_reindexing_for_sparse_attention",
+  "paper_title": "Native Position Reindexing for Sparse Attention",
+  "paper_category": "Model",
+  "paper_date": "2026-11-27",
+  "paper_authors": "Lei Zhu, Zexuan Qiu, Zhiwei Li, Zhongwei Wan, Tong Che",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2611.37952v1"
+    }
+  ],
+  "generated_at": "2026-11-30T17:46:14.160948"
+}
