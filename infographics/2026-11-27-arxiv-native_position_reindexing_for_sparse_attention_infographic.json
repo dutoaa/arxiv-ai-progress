@@ -1,17 +1,17 @@
 {
-  "key_insight": "Sparse attention changes which tokens a query sees, so its positional encoding should change too. Native position reindexing aims to let distant interactions reuse positional representations associated with shorter, better-covered distances.",
-  "problem_solved": "Sparse attention limits the number of attended tokens but can retain very large original-sequence positional distances. Dense-attention positional encodings may handle these distances poorly because they were rarely or never encountered during training.",
+  "key_insight": "Sparse attention should use positional representations designed for the context each query actually sees—not simply inherit positions from dense attention. Native position reindexing aims to let distant interactions reuse positional representations familiar from shorter-range interactions.",
+  "problem_solved": "Sparse attention limits how many keys a query attends to, but conventional positional encodings can still assign those keys large sequence distances that were rare or unseen during training.",
   "method": [
-    "Co-design positional distances with sparse attention rather than inherit dense-attention position handling unchanged.",
-    "Use native position reindexing to align positional representations with the sparse context.",
-    "Let long-range interactions share positional representations with short-range ones; implementation details are not available in the truncated abstract."
+    "Co-design positional distances with the sparse attention pattern.",
+    "Reindex positions so long-range interactions can share positional representations with short-range ones.",
+    "The supplied abstract is truncated, so the exact reindexing procedure and evaluation results are not available."
   ],
-  "impact": "The approach targets a positional mismatch that can undermine sparse attention on long sequences. It suggests that practitioners should consider position handling alongside token-selection patterns; the provided excerpt does not report measured gains.",
+  "impact": "This approach targets a positional mismatch that can undermine sparse attention on long sequences. It offers practitioners a design direction for long-context models, though the supplied text does not establish performance gains.",
   "visual_elements": [
-    "Side-by-side attention grids showing dense versus sparse token connections.",
-    "A token timeline illustrating how a few selected keys can still span large original-sequence distances.",
-    "A conceptual before-and-after diagram showing long-range interactions mapped to shared short-range positional representations.",
-    "A training-coverage graphic contrasting familiar positional distances with rarely seen or unseen distances."
+    "Side-by-side attention diagrams: original sequence distances versus reindexed distances.",
+    "A query connected to a few widely separated keys, illustrating sparse context.",
+    "A mapping diagram showing long-range and short-range interactions sharing positional representations.",
+    "A training-coverage schematic contrasting familiar positional distances with rare or unseen distances."
   ],
   "hashtags": [
     "#SparseAttention",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2611.37952v1"
     }
   ],
-  "generated_at": "2026-11-30T17:46:14.160948"
+  "generated_at": "2026-12-02T00:43:31.310389"
 }
