@@ -1,24 +1,24 @@
 {
-  "key_insight": "What an LLM judge sees can change what its score actually measures. In financial question answering, showing the stated answer can affect the interpretation of judgments intended to assess answer support or whether a question has a definite answer.",
-  "problem_solved": "LLM judges and model agreement are used as low-cost substitutes for answer keys, but it is unclear whether these signals reliably assess label correctness or reflect other properties of the evaluation setup.",
+  "key_insight": "What an LLM judge sees can change what its score actually measures. This study examines whether judge ratings reflect answer support and question determinacy, rather than assuming they reliably substitute for verified answer keys.",
+  "problem_solved": "LLM judges and model agreement offer inexpensive ways to check training labels, but it is often unclear whether their scores measure the intended properties.",
   "method": [
-    "Study 19,269 financial QA items with reference answers verifiable by executing their calculations.",
-    "Include constructed wrong answers to probe judgments of correctness and support.",
-    "Use five LLM judges to score answer support and question determinacy, examining how visible information changes what they measure."
+    "Study 19,269 financial question-answering items with reference answers verifiable by executing their calculations.",
+    "Include constructed wrong answers to probe judges’ assessments.",
+    "Use five LLM judges to score answer support and question determinacy, examining how the information shown affects those scores."
   ],
-  "impact": "Practitioners should treat the information shown to an LLM judge as part of the evaluation design, not a neutral detail. Executable checks provide a firmer basis for auditing training labels than unvalidated judge scores or model agreement alone.",
+  "impact": "Practitioners should validate what judge scores measure before using them to check training labels. Executable reference answers provide a concrete foundation for evaluating these signals; the supplied abstract is truncated, so detailed outcomes are unavailable.",
   "visual_elements": [
-    "Split-screen diagram: the same question evaluated with the stated answer visible versus hidden.",
-    "Calculation pipeline: financial question → executable calculation → verified reference answer.",
-    "Five judge icons scoring two dimensions: answer support and question determinacy.",
-    "Dataset overview highlighting 19,269 QA items alongside constructed wrong answers."
+    "Workflow: financial question → executable calculation → verified reference answer → judge assessment.",
+    "Side-by-side judge inputs highlighting whether the stated answer is visible.",
+    "Two-axis scorecard distinguishing answer support from question determinacy.",
+    "Dataset badge showing 19,269 QA items and five LLM judges."
   ],
   "hashtags": [
     "#LLMAsAJudge",
-    "#AIEvaluation",
     "#DataQuality",
     "#FinancialQA",
-    "#TrustworthyAI"
+    "#AIEvaluation",
+    "#TrainingLabels"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.04322v1"
     }
   ],
-  "generated_at": "2026-12-03T05:53:35.293447"
+  "generated_at": "2026-12-04T06:36:29.902104"
 }
