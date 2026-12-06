@@ -1,24 +1,24 @@
 {
-  "key_insight": "ScaleTok separates the number of visual tokens from an image’s patch grid, allowing token budgets to be chosen independently of image resolution and shape. This targets a major computational bottleneck in diffusion transformers.",
-  "problem_solved": "Standard patch-based tokenizers produce more tokens as image area increases, while self-attention score computation grows quadratically with token count. This makes native training across multiple resolutions and aspect ratios expensive.",
+  "key_insight": "ScaleTok separates the number of latent visual tokens from the image’s patch grid, allowing token budgets to be controlled across resolutions and aspect ratios. This targets a major scaling bottleneck in diffusion transformers: self-attention costs grow quadratically with token count.",
+  "problem_solved": "Standard patch-based tokenizers produce more tokens as image area increases, making native training across multiple resolutions and aspect ratios computationally expensive.",
   "method": [
-    "Introduce a continuous visual tokenizer with a latent sequence length decoupled from the patch grid.",
-    "Use Continuous Aspect-Aware Positional Embeddings (CAPE) to incorporate image aspect-ratio information.",
-    "Allow flexible latent token budgets for diffusion transformers; the supplied abstract is truncated and does not specify the budget-scaling rule or evaluation results."
+    "Introduce a continuous visual tokenizer whose latent sequence length is decoupled from the patch grid.",
+    "Use Continuous Aspect-Aware Positional Embeddings (CAPE) to handle positional information across aspect ratios.",
+    "Enable token-budget control independently of image dimensions; the supplied abstract is truncated and does not specify the full mechanism or scaling results."
   ],
-  "impact": "Flexible token budgets could help practitioners manage attention costs when training image generators across resolutions and aspect ratios. The supplied excerpt does not establish measured efficiency or image-quality gains.",
+  "impact": "ScaleTok offers a path toward more computationally flexible diffusion transformers for varied image sizes and shapes. The provided excerpt does not establish measured efficiency gains or an optimal token-budget scaling rule.",
   "visual_elements": [
-    "Side-by-side diagram: patch-grid tokenization versus ScaleTok’s independently sized latent sequence.",
-    "Scaling chart showing token count growing with image area and attention-score computation growing quadratically with token count.",
-    "Multiple image shapes feeding into a configurable latent-token sequence.",
-    "Aspect-ratio icon paired with a CAPE positional-embedding label."
+    "Side-by-side diagram: patch-grid tokenization versus ScaleTok’s independently controlled latent sequence.",
+    "Scaling chart showing token count growing with image area and self-attention score computation growing quadratically with token count.",
+    "Multiple image aspect ratios feeding into configurable latent token budgets.",
+    "Conceptual CAPE illustration showing aspect-aware positional information."
   ],
   "hashtags": [
     "#ScaleTok",
     "#DiffusionTransformers",
     "#VisualTokenization",
-    "#EfficientAI",
-    "#GenerativeVision"
+    "#GenerativeAI",
+    "#EfficientAI"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.06314v1"
     }
   ],
-  "generated_at": "2026-12-05T14:53:55.190044"
+  "generated_at": "2026-12-06T14:52:50.579098"
 }
