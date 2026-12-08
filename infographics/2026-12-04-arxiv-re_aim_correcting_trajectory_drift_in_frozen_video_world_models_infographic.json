@@ -1,16 +1,16 @@
 {
-  "key_insight": "Re-Aim adds training-free, closed-loop camera control to frozen video world models to correct trajectory drift. The paper also finds that standard trajectory alignment can hide 75–95% of position error across six released models.",
-  "problem_solved": "Generated camera motion can deviate substantially from commanded trajectories during long-horizon scene exploration, while standard evaluation can mask the extent of that drift.",
+  "key_insight": "Video world models can move the camera away from its intended path, while standard trajectory alignment hides 75–95% of the position error across six released models. Re-Aim introduces a training-free controller to correct this drift without retraining the models.",
+  "problem_solved": "Camera-controlled video generation can deviate substantially from commanded trajectories, undermining reliable long-horizon scene exploration. Standard evaluation alignment can make this drift appear much smaller than it is.",
   "method": [
-    "Use a plug-and-play controller without retraining the underlying video world model.",
+    "Add a plug-and-play, closed-loop controller to a frozen video world model.",
     "Estimate the realized camera pose after each generated video chunk.",
-    "Use closed-loop feedback to correct camera drift during subsequent generation."
+    "Use camera-pose feedback to correct drift during continued generation; the supplied abstract is truncated before the detailed correction procedure."
   ],
-  "impact": "Re-Aim offers practitioners a way to improve camera control without retraining existing models. Its evaluation finding highlights the importance of measuring trajectory error without alignment procedures that obscure drift.",
+  "impact": "Re-Aim offers practitioners a way to improve camera-path control without retraining existing world models. The findings also highlight the need for evaluations that reveal, rather than obscure, trajectory errors.",
   "visual_elements": [
-    "Trajectory diagram comparing commanded and realized camera paths, with correction arrows.",
-    "Feedback-loop schematic: generate video chunk → estimate camera pose → correct control → repeat.",
-    "Chart highlighting the reported 75–95% of position error masked by standard alignment.",
+    "Trajectory diagram comparing the commanded camera path with a drifting generated path.",
+    "Feedback-loop schematic: generate chunk → estimate camera pose → correct control → generate next chunk.",
+    "Callout showing that standard alignment masks 75–95% of position error across six released models.",
     "Frozen-model icon paired with a plug-in controller to emphasize training-free integration."
   ],
   "hashtags": [
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.07976v1"
     }
   ],
-  "generated_at": "2026-12-07T17:52:53.276395"
+  "generated_at": "2026-12-08T17:27:10.978938"
 }
