@@ -1,21 +1,21 @@
 {
-  "key_insight": "How a student model learns matters: imitation can import a teacher’s mistakes, while selection-based training can reinforce the student’s own. Mistakes act as fingerprints that help distinguish transferred behavior from knowledge the student already had.",
-  "problem_solved": "Correct answers alone cannot reveal whether a student copied its teacher or already knew the answer. The paper uses identifiable mistakes to trace what passes between models during post-training.",
+  "key_insight": "How a student learns from a teacher shapes which mistakes persist: imitation imports the teacher’s errors, while selection reinforces the student’s own. Wrong answers reveal these learning dynamics more clearly than correct answers do.",
+  "problem_solved": "Correct answers alone cannot reveal whether a student copied its teacher or already knew the answer. The paper uses identifiable teacher mistakes to trace what transfers during post-training.",
   "method": [
-    "Track teachers’ naturally occurring mistakes as identifiable markers of behavioral transfer.",
-    "Compare three training routes: distilling teacher reasoning, fine-tuning on student-generated samples that match teacher answers, and reinforcement learning rewarded by those answers.",
-    "Test tracked mistakes on new versions of the tasks to examine whether the error patterns persist."
+    "Treat naturally occurring teacher mistakes as tracers of teacher-to-student transfer.",
+    "Compare three routes: distilling teacher reasoning, fine-tuning on student-generated samples that match teacher answers, and reinforcement learning rewarded by teacher answers.",
+    "Test each tracked mistake on new versions of the task to examine whether it persists."
   ],
-  "impact": "Training pipelines can propagate different failure modes even when they target the same answers. Practitioners should audit whose errors are being reinforced, not just whether overall accuracy improves.",
+  "impact": "Post-training choices can propagate different error patterns even when they target the same teacher answers. Practitioners should evaluate whose mistakes a method preserves, not just whether overall accuracy improves.",
   "visual_elements": [
-    "Three-path flowchart comparing reasoning distillation, student-sample selection, and answer-rewarded reinforcement learning.",
-    "Color-coded error fingerprints distinguishing teacher-origin mistakes from student-origin mistakes.",
-    "Side-by-side illustration of imitation importing errors versus selection reinforcing existing errors.",
-    "Original-task-to-variant diagram showing how tracked mistakes are tested beyond their initial context."
+    "Three-lane flow diagram comparing reasoning distillation, student-sample fine-tuning, and reinforcement learning.",
+    "Color-coded error markers distinguishing teacher-origin mistakes from student-origin mistakes.",
+    "Conceptual split panel: imitation transfers teacher errors; selection reinforces student errors.",
+    "Task-variation diagram showing an original mistake tested on new versions."
   ],
   "hashtags": [
     "#KnowledgeDistillation",
-    "#ImitationLearning",
+    "#PostTraining",
     "#ReinforcementLearning",
     "#ModelEvaluation",
     "#AIResearch"
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.11691v1"
     }
   ],
-  "generated_at": "2026-12-09T19:40:37.497728"
+  "generated_at": "2026-12-10T21:37:14.121346"
 }
