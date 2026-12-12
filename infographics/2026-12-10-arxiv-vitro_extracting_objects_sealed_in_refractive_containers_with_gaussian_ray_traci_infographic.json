@@ -1,24 +1,24 @@
 {
-  "key_insight": "VITRO uses Gaussian ray tracing to account for light bending through closed transparent containers. This targets more faithful reconstruction of enclosed objects instead of baking container-induced distortions into their appearance.",
-  "problem_solved": "Reconstructing museum specimens sealed in fluid-filled jars or resin is difficult because refraction distorts photographs. Straight-ray methods encode these distortions into the object, while existing refractive approaches are either slow or limited to simpler interfaces.",
+  "key_insight": "VITRO models how light bends through a closed container to reconstruct the object inside, rather than baking the container’s optical distortion into the object. It brings refraction-aware rendering to Gaussian ray tracing.",
+  "problem_solved": "Reconstructing museum specimens sealed in fluid-filled jars or resin is difficult because containers bend light. Straight-ray methods encode this distortion into the reconstruction, while existing refraction-aware implicit methods are slow and fast Gaussian approaches support only limited interfaces.",
   "method": [
-    "Use a Gaussian ray tracing framework to model objects viewed through refractive containers.",
-    "Refract each viewing ray through a closed container rather than assuming a straight path.",
-    "Account for container-induced light bending when reconstructing the enclosed object."
+    "Represent and render the scene using Gaussian ray tracing.",
+    "Trace refracted rays through a closed container to account for light bending.",
+    "Use refraction-aware image formation to distinguish the enclosed object from container-induced distortion."
   ],
-  "impact": "VITRO could help practitioners reconstruct sealed specimens without opening their containers. The supplied abstract is incomplete, so rendering speed and reconstruction improvements cannot be quantified.",
+  "impact": "VITRO could support more faithful digital capture of specimens that cannot be removed from their containers. For AI/ML practitioners, it extends Gaussian-based reconstruction toward challenging refractive scenes; the supplied abstract does not report measured speed or accuracy.",
   "visual_elements": [
-    "Side-by-side schematic of an enclosed specimen viewed with straight versus refracted rays.",
-    "Cutaway jar diagram showing a viewing ray bending across container interfaces.",
-    "Conceptual pipeline: specimen photographs → refractive Gaussian ray tracing → object reconstruction.",
-    "Comparison grid highlighting prior approaches: straight-ray distortion, slow implicit rendering, and limited-interface Gaussian methods."
+    "Side-by-side illustration: specimen photographed through a jar versus a distortion-corrected reconstruction.",
+    "Ray-path diagram contrasting a straight ray with a ray bending through a closed container.",
+    "Layered schematic showing container, preserving fluid, and enclosed specimen.",
+    "Comparison table showing the limitations of straight-ray, implicit refractive, and existing Gaussian approaches."
   ],
   "hashtags": [
     "#VITRO",
     "#GaussianRayTracing",
     "#3DReconstruction",
-    "#Refraction",
-    "#ComputationalImaging"
+    "#RefractiveRendering",
+    "#NeuralRendering"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.17345v1"
     }
   ],
-  "generated_at": "2026-12-11T22:39:41.443441"
+  "generated_at": "2026-12-12T21:15:30.349862"
 }

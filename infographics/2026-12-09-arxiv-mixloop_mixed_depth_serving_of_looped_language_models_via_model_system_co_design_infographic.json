@@ -1,17 +1,17 @@
 {
-  "key_insight": "Looped language models reuse the same Transformer layers, allowing more computation without adding parameters. MixLoop explores serving requests at different recurrence depths to balance accuracy and latency.",
-  "problem_solved": "Different requests need different amounts of computation, making a single recurrence depth inefficient. The challenge is to accommodate these varied needs when serving looped models.",
+  "key_insight": "Looped language models reuse the same Transformer layers, allowing more computation without adding parameters. MixLoop targets serving requests at different recurrence depths to balance accuracy and latency.",
+  "problem_solved": "Different requests need different amounts of reasoning, so a single fixed computation depth can waste resources or limit accuracy. The challenge is supporting these varied needs efficiently during inference.",
   "method": [
-    "Repeatedly apply a shared stack of Transformer layers before generating each token.",
+    "Repeatedly apply a shared stack of Transformer layers in latent space before generating each token.",
     "Vary recurrence depth to offer different accuracy–latency trade-offs.",
-    "Use model–system co-design for mixed-depth serving; specific mechanisms are not available in the provided, truncated abstract."
+    "Co-design the model and serving system for mixed-depth inference; specific mechanisms are not available in the provided excerpt."
   ],
-  "impact": "Mixed-depth serving could help practitioners match inference effort to request complexity and latency requirements. The supplied excerpt does not include measured performance gains.",
+  "impact": "This approach could help practitioners match inference compute to request needs rather than using one depth for every request. The truncated abstract does not provide benchmarks or measured serving gains.",
   "visual_elements": [
     "Loop diagram showing a shared Transformer stack applied repeatedly before token generation.",
-    "Accuracy-versus-latency chart illustrating the conceptual trade-off across recurrence depths.",
-    "Parallel request lanes showing shallow, medium, and deep computation paths.",
-    "Model-and-serving-system diagram highlighting their joint design."
+    "Conceptual accuracy–latency curve with shallow, medium, and deep recurrence settings.",
+    "Request-routing illustration showing requests assigned different computation depths.",
+    "Side-by-side schematic contrasting additional parameters with repeated use of shared layers."
   ],
   "hashtags": [
     "#MixLoop",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.15467v1"
     }
   ],
-  "generated_at": "2026-12-10T21:36:44.150582"
+  "generated_at": "2026-12-12T21:15:51.165384"
 }
