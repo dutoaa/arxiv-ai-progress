@@ -1,24 +1,24 @@
 {
-  "key_insight": "How a student learns from a teacher shapes which mistakes persist: imitation imports the teacher’s errors, while selection reinforces the student’s own. Wrong answers reveal these learning dynamics more clearly than correct answers do.",
-  "problem_solved": "Correct answers alone cannot reveal whether a student copied its teacher or already knew the answer. The paper uses identifiable teacher mistakes to trace what transfers during post-training.",
+  "key_insight": "Learning from another model can transmit more than correct answers: imitation can import the teacher’s mistakes, while selection can reinforce the student’s own. Mistakes act as identifiable tracers of what transfers during training.",
+  "problem_solved": "Correct answers alone cannot reveal whether a student copied its teacher or already knew the answer. The paper uses teacher-specific mistakes to investigate how different post-training methods shape student behavior.",
   "method": [
-    "Treat naturally occurring teacher mistakes as tracers of teacher-to-student transfer.",
-    "Compare three routes: distilling teacher reasoning, fine-tuning on student-generated samples that match teacher answers, and reinforcement learning rewarded by teacher answers.",
-    "Test each tracked mistake on new versions of the task to examine whether it persists."
+    "Track teachers’ naturally occurring mistakes as tracers with a known source.",
+    "Compare three training routes: distillation of teacher reasoning, fine-tuning on student-generated samples that match teacher answers, and reinforcement learning rewarded by teacher answers.",
+    "Test tracked mistakes on new versions of the evaluation items to probe whether the learned behavior generalizes."
   ],
-  "impact": "Post-training choices can propagate different error patterns even when they target the same teacher answers. Practitioners should evaluate whose mistakes a method preserves, not just whether overall accuracy improves.",
+  "impact": "Choosing a post-training method also means choosing how errors may propagate or become reinforced. Practitioners should evaluate error provenance and persistence, not just agreement with a teacher.",
   "visual_elements": [
-    "Three-lane flow diagram comparing reasoning distillation, student-sample fine-tuning, and reinforcement learning.",
-    "Color-coded error markers distinguishing teacher-origin mistakes from student-origin mistakes.",
-    "Conceptual split panel: imitation transfers teacher errors; selection reinforces student errors.",
-    "Task-variation diagram showing an original mistake tested on new versions."
+    "Three-path flowchart showing teacher reasoning distillation, student-sample selection, and teacher-answer-rewarded reinforcement learning.",
+    "Color-coded error fingerprints distinguishing teacher-origin mistakes from student-origin mistakes.",
+    "Paired original and modified test items illustrating how mistake persistence is evaluated.",
+    "Side-by-side conceptual diagram contrasting imported teacher errors with reinforced student errors."
   ],
   "hashtags": [
     "#KnowledgeDistillation",
     "#PostTraining",
     "#ReinforcementLearning",
-    "#ModelEvaluation",
-    "#AIResearch"
+    "#AIAlignment",
+    "#ModelEvaluation"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.11691v1"
     }
   ],
-  "generated_at": "2026-12-10T21:37:14.121346"
+  "generated_at": "2026-12-13T20:36:49.664462"
 }
