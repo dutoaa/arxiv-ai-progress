@@ -1,0 +1,38 @@
+{
+  "key_insight": "For locally hosted MoE models, larger batches are not always faster: request state competes with cached experts for GPU memory. The throughput-optimal batch size shrinks as contexts grow, motivating dynamic, right-sized batching.",
+  "problem_solved": "Consumer GPUs cannot hold all MoE weights, so serving concurrent users or agents requires balancing expert caching against request-state memory. Serial execution underuses concurrency, while datacenter-style continuous batching can overshoot the best batch size.",
+  "method": [
+    "Serve concurrent requests using dynamic, right-sized batching, as indicated by the paper title.",
+    "Target the throughput-optimal batch size while accounting for the memory trade-off between expert caching and request state.",
+    "Detailed scheduling and implementation mechanisms are not available in the provided, truncated abstract."
+  ],
+  "impact": "The findings suggest that memory-aware batching can improve local MoE serving without larger GPUs. The abstract reports throughput shortfalls of up to 6.35× for serial execution and 1.86× for datacenter-style continuous batching.",
+  "visual_elements": [
+    "Throughput-versus-batch-size curves with peaks shifting left as context length grows.",
+    "A GPU memory diagram showing competition between cached experts and request state.",
+    "A side-by-side scheduling diagram comparing serial, continuous, and right-sized batching.",
+    "Icons representing concurrent users and parallel agents sharing a consumer GPU."
+  ],
+  "hashtags": [
+    "#MixtureOfExperts",
+    "#LLMServing",
+    "#DynamicBatching",
+    "#ConsumerGPUs",
+    "#AIInfrastructure"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-12-14-arxiv-bigrabbit_concurrent_local_moe_serving_with_dynamic_right_sized_batching",
+  "paper_title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+  "paper_category": "Hardware/Infra",
+  "paper_date": "2026-12-14",
+  "paper_authors": "Nengneng Yu, Peiqing Chen, Yuchen You, Sixian Xiong, Yibo Zhao",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2612.22935v1"
+    }
+  ],
+  "generated_at": "2026-12-16T01:44:17.364630"
+}

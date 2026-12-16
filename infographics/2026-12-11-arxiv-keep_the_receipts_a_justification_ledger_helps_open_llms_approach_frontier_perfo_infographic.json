@@ -1,17 +1,17 @@
 {
-  "key_insight": "Reliable dialogue revision requires remembering why information was set—not just its current value. The paper presents a justification ledger to help open LLMs approach frontier performance when users change their plans.",
-  "problem_solved": "When a user changes one detail, assistants must update dependent details, preserve unrelated information, and remain correct if the user later restores the original choice.",
+  "key_insight": "When users change their plans, assistants must update not just the changed detail but everything that depends on it. The paper proposes a justification ledger to help open LLMs approach frontier-model performance on dialogue revision.",
+  "problem_solved": "Assistants can mishandle changing requests by retaining outdated details, changing unrelated information, or failing when users restore an earlier preference.",
   "method": [
-    "Use a justification ledger to support tracking and revising dialogue information.",
-    "Introduce SGD-RA: 1,065 revisions built from the Schema-Guided Dialogue dataset.",
-    "Generate gold dialogue states with a symbolic operator. The provided abstract is truncated, so full scoring details and quantitative results are unavailable."
+    "Introduce SGD-RA, a benchmark of 1,065 revisions built from the Schema-Guided Dialogue dataset.",
+    "Use a symbolic operator to compute gold dialogue states for evaluating revision correctness.",
+    "Use a justification ledger to support revision handling; implementation details and quantitative results are not available in the provided, truncated abstract."
   ],
-  "impact": "This work targets more dependable assistants for booking, scheduling, and other evolving tasks. It gives practitioners a benchmark for testing whether models revise connected information without disrupting unaffected details.",
+  "impact": "This work targets more reliable assistants for evolving, multi-step plans such as travel bookings. It also provides a benchmark for testing whether models correctly propagate changes while preserving unaffected information.",
   "visual_elements": [
-    "Dependency diagram: bus date → hotel check-in and concert date, with unrelated details shown separately.",
-    "Before-and-after dialogue cards showing March 3 → March 5 → March 3.",
-    "Receipt-style ledger linking each stored detail to its justification.",
-    "Benchmark pipeline: Schema-Guided Dialogue → 1,065 revisions → symbolic gold states → model evaluation."
+    "Before-and-after itinerary showing a bus date change and its effects on hotel check-in and concert timing.",
+    "Dependency graph linking the user's requested date to details that copied it.",
+    "Ledger illustration pairing stored details with their supporting reasons.",
+    "Revision timeline showing an original date, a changed date, and restoration of the original date."
   ],
   "hashtags": [
     "#DialogueSystems",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.18963v1"
     }
   ],
-  "generated_at": "2026-12-14T23:53:46.366047"
+  "generated_at": "2026-12-16T01:44:34.320964"
 }

@@ -1,0 +1,38 @@
+{
+  "key_insight": "A frozen task-specific adapter can still forget: updates to shared parameters can change its predictions. The paper calls this effect shared drift and explores private repair while retaining a common, updated shared model.",
+  "problem_solved": "In multi-task parameter-efficient fine-tuning (PEFT), freezing an earlier task's private adapter does not protect its behavior when later tasks update shared LoRA parameters.",
+  "method": [
+    "Study shared drift by examining how shared-parameter updates alter earlier tasks' predictive distributions.",
+    "Introduce Private Functional Maintenance (PFM), which stores target-task inputs and logits after initial training.",
+    "Use these stored outputs as behavioral references for maintenance in a system where all tasks continue using the same updated shared state."
+  ],
+  "impact": "Practitioners should monitor earlier tasks' predictions, not just whether their adapters remain unchanged. PFM offers a maintenance direction for shared-private PEFT, although the provided abstract excerpt does not report performance results.",
+  "visual_elements": [
+    "Architecture diagram: one shared LoRA component connected to multiple private task adapters.",
+    "Before-and-after prediction bars: an unchanged private adapter produces different outputs after a shared update.",
+    "Maintenance flow: initial training → save inputs and logits → later shared updates → private repair.",
+    "Lock and drift icons: distinguish frozen parameters from stable model behavior."
+  ],
+  "hashtags": [
+    "#ParameterEfficientFineTuning",
+    "#LoRA",
+    "#ContinualLearning",
+    "#CatastrophicForgetting",
+    "#MultiTaskLearning"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-12-14-arxiv-private_adapters_can_forget_without_changing_shared_drift_and_private_repair_in",
+  "paper_title": "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT",
+  "paper_category": "Model",
+  "paper_date": "2026-12-14",
+  "paper_authors": "Wanying Dou, Linkai Peng, Zhixiang Wang, Ziliang Hong, Alexander Misharin",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2612.22920v1"
+    }
+  ],
+  "generated_at": "2026-12-16T01:44:09.780345"
+}
