@@ -1,0 +1,38 @@
+{
+  "key_insight": "BanDiT makes a pretrained Diffusion Transformer adaptable to different inference budgets without changing its original weights. It ranks network components by their effect on generated samples to guide pruning.",
+  "problem_solved": "Diffusion Transformers repeatedly evaluate a large network during sampling, making inference expensive. Existing pruning methods require either budget-specific weight corrections or training the network to support multiple sparsity levels.",
+  "method": [
+    "Keep the pretrained Diffusion Transformer's weights frozen.",
+    "Rank network components by their effect on the generated sample.",
+    "Use budget-adaptive, nested pruning to support different compute budgets within one pretrained model."
+  ],
+  "impact": "BanDiT could simplify deploying one diffusion model across devices with different compute limits, avoiding separate weight adaptation for each budget. The supplied abstract is incomplete and provides no quantitative results.",
+  "visual_elements": [
+    "Repeated sampling-step diagram showing how large-network evaluations accumulate inference cost.",
+    "Nested model diagram showing progressively smaller component subsets for lower compute budgets.",
+    "Component-importance heatmap illustrating sample-effect-based ranking.",
+    "Frozen-weight lock icon beside a compute-budget slider."
+  ],
+  "hashtags": [
+    "#BanDiT",
+    "#DiffusionTransformers",
+    "#ModelPruning",
+    "#EfficientAI",
+    "#GenerativeAI"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-12-15-arxiv-bandit_pruning_frozen_diffusion_transformers_once_for_any_budget",
+  "paper_title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+  "paper_category": "Model",
+  "paper_date": "2026-12-15",
+  "paper_authors": "Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo, Gertjan J. Burghouts, Cees G. M. Snoek",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2612.25139v1"
+    }
+  ],
+  "generated_at": "2026-12-16T16:29:12.861241"
+}
