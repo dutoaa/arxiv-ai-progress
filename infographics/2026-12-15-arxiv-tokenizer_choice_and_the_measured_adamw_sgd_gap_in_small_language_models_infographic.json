@@ -1,17 +1,17 @@
 {
-  "key_insight": "Tokenizer choice affects how token rarity is measured, complicating comparisons between AdamW and SGD. The paper proposes comparing rare tokens using their share of training-token occurrences rather than a fixed fraction of vocabulary; the provided abstract is truncated before the final results.",
-  "problem_solved": "Defining rare tokens as a fixed vocabulary fraction can select very different shares of actual token occurrences across tokenizers, making optimizer-performance comparisons difficult to interpret.",
+  "key_insight": "Tokenizer choice changes how token rarity is measured, complicating comparisons between AdamW and SGD. This study compares rare tokens using their share of training-token occurrences rather than a fixed fraction of vocabulary; the provided abstract is truncated before the final results.",
+  "problem_solved": "Defining rare tokens as a fixed vocabulary fraction can capture very different amounts of training data across tokenizers, making optimizer comparisons difficult to interpret.",
   "method": [
-    "Compare the SGD-minus-AdamW validation-loss gap in a small GPT-2 model on TinyStories and WikiText-103.",
-    "Evaluate tokenizer choices using five shared limits on the proportion of training-token occurrences assigned to rare token types.",
-    "Examine results at 10,000 training steps; the supplied excerpt does not include the complete findings."
+    "Compare SGD-minus-AdamW validation-loss gaps in a small GPT-2 model trained on TinyStories and WikiText-103.",
+    "Define rare-token groups using five common limits on their share of training-token occurrences.",
+    "Examine tokenizer-dependent optimizer gaps at 10,000 training steps."
   ],
-  "impact": "For practitioners benchmarking optimizers, tokenizer choice and rarity definitions deserve explicit control. Occurrence-based rarity thresholds provide a more consistent basis for investigating whether token-frequency imbalance helps explain AdamW’s advantage.",
+  "impact": "Practitioners should account for tokenizer choice and token-frequency definitions when benchmarking optimizers. Occurrence-based rarity thresholds provide a more consistent basis for comparison, although the supplied excerpt does not establish the final findings.",
   "visual_elements": [
-    "Pipeline diagram: tokenizer choice → token-frequency distribution → rarity definition → optimizer comparison.",
-    "Side-by-side token-frequency charts showing how equal vocabulary fractions can cover unequal shares of token occurrences.",
-    "Threshold graphic illustrating five common occurrence-share limits for defining rare tokens.",
-    "Validation-loss-gap chart template grouped by tokenizer and dataset, populated only when complete results are available."
+    "Pipeline diagram: dataset → tokenizer → small GPT-2 → AdamW versus SGD evaluation.",
+    "Token-frequency curves showing how vocabulary-based and occurrence-based rarity thresholds differ.",
+    "Validation-loss gap chart grouped by tokenizer and dataset, populated with full-paper results.",
+    "Five-threshold comparison panel illustrating the occurrence-based rare-token definitions."
   ],
   "hashtags": [
     "#Tokenization",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.25092v1"
     }
   ],
-  "generated_at": "2026-12-16T16:29:01.619622"
+  "generated_at": "2026-12-17T12:06:18.118798"
 }
