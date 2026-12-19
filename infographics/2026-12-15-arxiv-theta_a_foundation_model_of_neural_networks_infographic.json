@@ -1,17 +1,17 @@
 {
-  "key_insight": "Theta learns from neural networks themselves rather than text, images, or code. It directly encodes and decodes network weights, compressing them by 2× according to the provided abstract.",
-  "problem_solved": "How can a single pretrained model learn reusable representations of neural network weights across many different models, rather than treating each network as an isolated artifact?",
+  "key_insight": "Theta learns from neural networks themselves rather than text, images, or code. It encodes and decodes network weights directly, reporting 2× weight compression.",
+  "problem_solved": "Neural-network weights are large and difficult to represent compactly. Theta addresses the challenge of learning a reusable representation of networks directly from their parameters.",
   "method": [
-    "Use transformer autoencoders in three sizes: 200M, 1B, and 3B parameters.",
-    "Pretrain without labels on 170B weight tokens from 50,000 open-weight models curated from more than 3.2 million Hugging Face models.",
-    "Encode and decode neural network weights directly, targeting 2× compression."
+    "Uses transformer autoencoders in three sizes: 200M, 1B, and 3B parameters.",
+    "Pretrains without labels on 170B weight tokens from 50,000 open-weight models, curated from over 3.2 million Hugging Face models.",
+    "Encodes network weights into a compressed representation and decodes them back into weights."
   ],
-  "impact": "Theta could enable more compact representations of trained networks and new tools for analyzing or manipulating models through their weights. The provided abstract is truncated, so reconstruction quality and downstream benefits cannot be assessed from this excerpt.",
+  "impact": "Theta could give practitioners a reusable foundation for representing and compressing neural networks. The supplied abstract is truncated, so downstream benefits and reconstruction quality cannot be assessed from it.",
   "visual_elements": [
-    "Pipeline diagram: neural network weights → Theta encoder → compressed representation → Theta decoder → reconstructed weights.",
-    "Dataset funnel: more than 3.2M candidate models → 50K curated models → 170B weight tokens.",
-    "Model-size comparison showing the 200M, 1B, and 3B parameter variants.",
-    "Compression graphic showing original weights reduced to half their representation size."
+    "Pipeline diagram: neural-network weights → Theta encoder → 2× compressed representation → decoder → reconstructed weights.",
+    "Data-curation funnel: over 3.2 million models → 50,000 selected models → 170B weight tokens.",
+    "Three size badges comparing the 200M, 1B, and 3B parameter variants.",
+    "Side-by-side illustration: learning from text or images versus learning from neural-network weights."
   ],
   "hashtags": [
     "#Theta",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.25075v1"
     }
   ],
-  "generated_at": "2026-12-18T11:46:31.896872"
+  "generated_at": "2026-12-19T11:14:31.775835"
 }

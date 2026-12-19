@@ -1,24 +1,24 @@
 {
-  "key_insight": "AMoMo uses future-token attention inside a pretrained video diffusion transformer to predict contact and subsequent metric 3D motion from one RGB image and a language instruction—without generating future images.",
-  "problem_solved": "Predicting where contact will occur and how objects will move in 3D from limited visual input and a language instruction.",
+  "key_insight": "AMoMo uses future-frame tokens as queries to help predict contact and subsequent metric 3D motion from a single RGB image and a language instruction. It extracts motion-relevant information from a pretrained video model without generating future images.",
+  "problem_solved": "Inferring where contact will occur and how a scene will move in 3D from just one image and a natural-language instruction.",
   "method": [
-    "Process the image and instruction with a pretrained video diffusion transformer in a single forward pass.",
-    "Aggregate attention from future tokens to observed image-grid tokens, then fuse it with instruction-conditioned features from the observed frame.",
-    "Use a decoder with the fused features and observed depth to support contact and metric 3D motion prediction."
+    "Run a pretrained video diffusion transformer once, using future tokens to query the observed image.",
+    "Aggregate future-to-observed attention on the image grid and fuse it with instruction-conditioned features from the observed frame.",
+    "Combine the resulting features with observed depth in a decoder for contact and metric 3D motion prediction; the supplied abstract ends before the full decoder description."
   ],
-  "impact": "The approach offers a way to repurpose pretrained video models for physical motion prediction without synthesizing future video frames. This could support robotics and action planning, though the provided abstract excerpt contains no quantitative results.",
+  "impact": "The approach suggests a way to reuse pretrained video models for spatial motion prediction without synthesizing future frames. This could support instruction-driven scene understanding and robotic planning, though the supplied abstract provides no performance results.",
   "visual_elements": [
-    "Input panel: a single RGB image paired with a language instruction.",
-    "Attention diagram: future query tokens pointing back to an observed image grid.",
+    "Input panel: one RGB image alongside a language-instruction bubble.",
+    "Attention diagram: future-token queries pointing back to a heatmap over the observed image.",
     "Pipeline: attention readout + instruction-conditioned features + depth → decoder.",
-    "Output overlay: predicted contact points and 3D motion arrows."
+    "Output illustration: highlighted contact regions and 3D motion arrows, with a 'no future-image generation' badge."
   ],
   "hashtags": [
     "#AMoMo",
     "#WorldModels",
     "#MotionPrediction",
     "#VideoDiffusion",
-    "#EmbodiedAI"
+    "#3DVision"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.29449v1"
     }
   ],
-  "generated_at": "2026-12-18T11:46:13.039605"
+  "generated_at": "2026-12-19T11:14:12.856019"
 }

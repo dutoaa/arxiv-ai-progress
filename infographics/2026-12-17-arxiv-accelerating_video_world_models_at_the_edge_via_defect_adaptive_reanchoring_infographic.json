@@ -1,24 +1,24 @@
 {
-  "key_insight": "DARC makes each fresh model evaluation do double duty: it anchors predictions of future outputs and checks the forecast it replaces. This training-free approach aims to reduce expensive evaluations while limiting errors that accumulate when evaluations are skipped.",
-  "problem_solved": "Video world models are costly to run, especially on edge hardware. Caching can skip evaluations, but approximate outputs change the generation trajectory, and their errors cannot be directly measured during skipped steps.",
+  "key_insight": "The Defect-Adaptive Reanchoring Controller (DARC) uses each fresh model evaluation both to anchor predictions and to check the forecast it replaces. This training-free approach aims to reduce costly evaluations while accounting for errors introduced by skipping them.",
+  "problem_solved": "Video world models require many expensive neural evaluations during sampling. Caching can reduce computation, but approximate outputs change the subsequent trajectory, and their errors cannot be directly observed when evaluations are skipped.",
   "method": [
     "Use fresh neural evaluations as anchors for predicting complete model outputs.",
-    "Compare each fresh output with the forecast it replaces to obtain error feedback.",
-    "Use defect-adaptive reanchoring to manage approximation drift without additional training; the supplied abstract is truncated, so the exact control mechanism is unavailable."
+    "Compare each fresh evaluation with the forecast it replaces to obtain error feedback.",
+    "Use defect-adaptive reanchoring to manage approximation along the sampling trajectory without additional training."
   ],
-  "impact": "DARC targets more efficient video world model inference on resource-constrained devices. The supplied excerpt does not include benchmarks, so speedups and quality trade-offs cannot be quantified.",
+  "impact": "DARC targets more efficient video world model inference, potentially benefiting compute-constrained edge deployments. The supplied abstract is truncated, so measured speedups and output-quality trade-offs are not available.",
   "visual_elements": [
-    "Sampling timeline showing expensive evaluations interleaved with predicted outputs.",
-    "Double-duty anchor diagram: one fresh evaluation feeds both output prediction and forecast-error feedback.",
-    "Trajectory sketch contrasting unchecked approximation drift with periodic reanchoring.",
-    "Edge-device icon paired with compute-cost and video-quality symbols to illustrate the deployment trade-off."
+    "Sampling timeline distinguishing fresh evaluations from predicted outputs.",
+    "Dual-role anchor diagram showing one evaluation supporting both prediction and error feedback.",
+    "Trajectory illustration showing how approximation errors can accumulate between anchors.",
+    "Edge-device icon paired with a computation-reduction graphic."
   ],
   "hashtags": [
     "#VideoWorldModels",
     "#EdgeAI",
     "#EfficientInference",
     "#AdaptiveCaching",
-    "#DARC"
+    "#TrainingFree"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.29444v1"
     }
   ],
-  "generated_at": "2026-12-18T11:46:01.764428"
+  "generated_at": "2026-12-19T11:13:59.914015"
 }
