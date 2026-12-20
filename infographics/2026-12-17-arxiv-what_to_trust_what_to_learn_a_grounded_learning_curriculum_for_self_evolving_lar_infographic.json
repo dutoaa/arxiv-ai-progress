@@ -1,24 +1,24 @@
 {
-  "key_insight": "Self-generated answers are not automatically trustworthy training labels. This paper examines how to steer multimodal self-learning with a grounded curriculum rather than relying unquestioningly on a model’s own rewards.",
-  "problem_solved": "When models generate both training questions and their own 'golden labels,' biased question rewards can undermine learning. The supplied abstract is truncated, so the full failure analysis and proposed solution cannot be confirmed.",
+  "key_insight": "Self-generated answers are not automatically trustworthy training labels. The paper argues that self-evolving multimodal models need guidance on both what to trust and what to learn.",
+  "problem_solved": "In label-free multimodal training, biased question generation and potentially unreliable self-defined labels can undermine learning. The supplied abstract identifies Proposer bias but cuts off before explaining it fully or naming the second failure mode.",
   "method": [
-    "Use a shared model backbone to create a Proposer that generates questions from visual inputs and a Solver that answers them.",
-    "Treat the Solver’s most frequent answer as a self-defined training label in a closed learning loop without human labels.",
-    "Investigate reward reliability and Proposer bias; the title indicates a grounded learning curriculum, but its mechanisms are missing from the excerpt."
+    "Use a Proposer and Solver derived from a shared backbone in a closed training loop.",
+    "Have the Proposer generate questions from visual inputs and use the Solver’s most frequent answer as a self-defined “golden label.”",
+    "Introduce a grounded learning curriculum to steer self-evolution; its specific mechanisms are not available in the truncated abstract."
   ],
-  "impact": "For practitioners, the central lesson is to scrutinize synthetic questions and model-generated labels before using them for training. More trustworthy self-learning could reduce dependence on human annotation, although the excerpt provides no results demonstrating this.",
+  "impact": "The work highlights why practitioners should scrutinize self-reward signals rather than equate answer frequency with correctness. A trustworthy curriculum could support learning with less human labeling, but the provided excerpt contains no evaluation results.",
   "visual_elements": [
-    "Closed-loop diagram: image → Proposer → question → Solver → majority answer → training feedback.",
-    "Warning icon beside the majority answer: 'Consensus does not guarantee correctness.'",
-    "Reward-bias illustration showing how question selection can steer learning toward unreliable examples.",
-    "Curriculum roadmap labeled 'What to trust' and 'What to learn,' with implementation details marked as unavailable."
+    "Closed-loop diagram: visual input → Proposer → question → Solver → self-defined label → training.",
+    "Answer-frequency chart showing how the most common answer becomes the training label.",
+    "Warning icon at question generation to highlight Proposer bias.",
+    "Two decision gates labeled “What to trust?” and “What to learn?” to illustrate the curriculum’s guiding questions."
   ],
   "hashtags": [
     "#MultimodalAI",
     "#SelfEvolvingModels",
     "#CurriculumLearning",
-    "#SyntheticData",
-    "#TrustworthyAI"
+    "#TrustworthyAI",
+    "#SelfSupervisedLearning"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.29446v1"
     }
   ],
-  "generated_at": "2026-12-19T11:14:02.787266"
+  "generated_at": "2026-12-20T11:22:54.984174"
 }

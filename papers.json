@@ -22,19 +22,19 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-octophys_orthogonal_disentanglement_of_concurrent_events_for_physically_plausibl.yaml",
     "infographic": {
-      "key_insight": "OctoPhys aims to keep simultaneous physical events distinct so their effects stay attached to the correct objects. Its title indicates an orthogonal disentanglement approach, but the provided abstract ends before explaining the method.",
-      "problem_solved": "Video generators can mix up concurrent physical behaviors—for example, showing smoke emerging from a honey spoon instead of an incense stick.",
+      "key_insight": "OctoPhys targets a key failure in video generation: mixing up simultaneous physical events. Its title points to orthogonal disentanglement as a way to keep each event’s behavior associated with the correct objects.",
+      "problem_solved": "When multiple physical events occur together, video models can transfer effects between unrelated objects—for example, generating smoke from a honey spoon instead of an incense stick.",
       "method": [
-        "Separate concurrent physical-event representations through orthogonal disentanglement, as indicated by the title.",
-        "Target cross-event interference that assigns one event’s effects to another event’s objects.",
-        "Implementation details and experimental results are unavailable in the truncated abstract."
+        "Focus on separating the representations of concurrent physical events.",
+        "Use orthogonal disentanglement, as indicated by the title, to reduce interference between events.",
+        "The supplied abstract is incomplete; implementation details and experimental validation are not available."
       ],
-      "impact": "Better separation of simultaneous events could make complex generated videos more physically coherent and faithful to prompts. The supplied excerpt does not establish measured improvements.",
+      "impact": "Better separation of concurrent events could make generated videos more physically coherent and faithful to complex prompts. The supplied excerpt does not establish measured improvements.",
       "visual_elements": [
-        "Side-by-side scene: smoke incorrectly emerging from a spoon versus smoke rising from incense while honey drips from the spoon.",
-        "Color-coded object–event links connecting incense to smoke and spoon to honey.",
-        "Conceptual diagram contrasting entangled event representations with separate, perpendicular event axes.",
-        "Two synchronized timelines showing distinct physical events unfolding together."
+        "Side-by-side scene: smoke incorrectly rising from a spoon versus correctly rising from incense.",
+        "Color-coded arrows linking each object to its intended physical behavior.",
+        "Conceptual diagram showing overlapping event representations becoming separate, orthogonal directions.",
+        "Icons for smoke rising and honey dripping, shown occurring simultaneously."
       ],
       "hashtags": [
         "#OctoPhys",
@@ -57,7 +57,7 @@
           "url": "https://arxiv.org/pdf/2612.29445v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:05.761616"
+      "generated_at": "2026-12-20T11:22:57.381184"
     }
   },
   {
@@ -83,24 +83,25 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-meo_wm_multi_view_efficiency_oriented_world_model_for_better_zero_shot_robotic_p.yaml",
     "infographic": {
-      "key_insight": "MEO-WM aims to make zero-shot robotic planning more accurate by using multiple camera views while keeping world-model computation manageable. The central idea is to balance richer visual perception with efficient planning.",
-      "problem_solved": "Single-camera world models struggle with occlusion and precise 3D perception, but adding camera views increases the cost of repeated model inference during planning.",
+      "key_insight": "MEO-WM proposes a multi-view world model designed to make zero-shot robotic planning more accurate without making repeated predictions prohibitively expensive. The central idea is to balance richer visual information with computational efficiency.",
+      "problem_solved": "Single-camera world models struggle with 3D perception and occlusion, while adding camera views increases the inference cost of evaluating possible robot actions.",
       "method": [
-        "Use a multi-view latent world model to support robotic manipulation without task-specific training.",
-        "Emphasize computational efficiency to make repeated multi-view inference more practical. The truncated abstract does not specify the efficiency mechanism."
+        "Use multiple camera views to support latent world-model planning for robotic manipulation without task-specific training.",
+        "Prioritize efficient repeated world-model inference to address the computational overhead of multi-view inputs.",
+        "The provided abstract is truncated, so specific architectural mechanisms and training details cannot be summarized."
       ],
-      "impact": "For robotics practitioners, this approach could improve planning in scenes where one camera misses important spatial information. Its practical benefits remain unquantified in the provided abstract.",
+      "impact": "The approach targets a practical trade-off for robotics practitioners: better scene understanding versus planning latency. Its potential benefits include more reliable manipulation under occlusion, although the supplied excerpt contains no experimental results.",
       "visual_elements": [
-        "Side-by-side robot scenes showing an object hidden from one camera but visible from another.",
-        "Conceptual pipeline: multiple camera views → latent world model → action planning → robot execution.",
-        "Accuracy–computation trade-off diagram illustrating the paper's intended balance, without numerical claims.",
-        "Robot-arm icon labeled 'Zero-shot: no task-specific training.'"
+        "Single-view versus multi-view scene diagram showing an object hidden from one camera but visible from another.",
+        "Planning-loop diagram: camera observations → latent world model → candidate-action predictions → selected robot action.",
+        "Conceptual accuracy-versus-inference-cost plot illustrating the desired trade-off, clearly labeled as non-empirical.",
+        "Robot gripper, multiple cameras, and stopwatch icons representing manipulation, perception, and efficiency."
       ],
       "hashtags": [
         "#WorldModels",
-        "#RoboticPlanning",
-        "#MultiViewLearning",
-        "#ZeroShotLearning",
+        "#RobotLearning",
+        "#ZeroShotPlanning",
+        "#MultiViewVision",
         "#EfficientAI"
       ],
       "model": "gpt-6.1-sol",
@@ -117,7 +118,7 @@
           "url": "https://arxiv.org/pdf/2612.29441v1"
         }
       ],
-      "generated_at": "2026-12-19T11:13:56.183843"
+      "generated_at": "2026-12-20T11:22:48.096155"
     }
   },
   {
@@ -143,24 +144,24 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-drivemirror_benchmarking_executable_driving_scene_construction_from_video_and_la.yaml",
     "infographic": {
-      "key_insight": "DriveMirror introduces a benchmark for testing whether coding agents can turn driving video and language inputs into executable, dynamic Blender scenes—not just static 3D reconstructions.",
-      "problem_solved": "Driving-scene construction requires distinguishing camera-car motion from other road users, preserving traffic interactions, and maintaining plausible movement beyond the camera view. These capabilities have lacked systematic evaluation.",
+      "key_insight": "DriveMirror introduces a benchmark for testing whether coding agents can turn driving videos and language inputs into executable, dynamic Blender scenes. The focus is on reconstructing traffic behavior—not just visual appearance.",
+      "problem_solved": "Driving-scene reconstruction requires separating camera-vehicle motion from other road users, preserving traffic interactions, and maintaining plausible movement beyond the camera view. These capabilities have lacked systematic evaluation for coding agents.",
       "method": [
         "Benchmark coding agents on constructing executable Blender scenes from complex real-world driving clips and language inputs.",
-        "Target dynamic scene challenges: ego-motion separation, participant motion, traffic interactions, and movement outside the camera view.",
-        "The supplied abstract is truncated; specific evaluation metrics and experimental results are not available."
+        "Target dynamic-scene challenges: ego versus participant motion, traffic interactions, and plausible off-camera movement.",
+        "Method details and evaluation results are unavailable in the supplied, truncated abstract."
       ],
-      "impact": "DriveMirror provides a framework for evaluating coding agents on dynamic, executable world construction. It could help practitioners identify gaps in scene understanding and simulation generation.",
+      "impact": "DriveMirror provides a framework for assessing coding agents as builders of dynamic driving simulations. It could help practitioners identify gaps between generating a visually convincing scene and reproducing coherent traffic behavior.",
       "visual_elements": [
-        "Pipeline diagram: driving video + language → coding agent → Blender program → animated 3D scene.",
-        "Color-coded motion arrows separating the camera car from other vehicles and pedestrians.",
-        "Paired views showing a driving-video frame beside its reconstructed Blender scene.",
-        "Camera-frustum diagram showing visible traffic and plausible motion beyond the camera view."
+        "Pipeline diagram: driving video + language → coding agent → executable Blender scene.",
+        "Motion diagram with separate arrows for the camera vehicle and surrounding road users.",
+        "Side-by-side storyboard comparing a source clip with its reconstructed scene.",
+        "Camera-frustum illustration showing visible traffic and plausible motion outside the view."
       ],
       "hashtags": [
         "#DriveMirror",
         "#CodingAgents",
-        "#3DSceneGeneration",
+        "#SceneReconstruction",
         "#DrivingSimulation",
         "#AIBenchmarks"
       ],
@@ -178,7 +179,7 @@
           "url": "https://arxiv.org/pdf/2612.29442v1"
         }
       ],
-      "generated_at": "2026-12-19T11:13:58.111781"
+      "generated_at": "2026-12-20T11:22:50.009069"
     }
   },
   {
@@ -204,26 +205,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-what_to_trust_what_to_learn_a_grounded_learning_curriculum_for_self_evolving_lar.yaml",
     "infographic": {
-      "key_insight": "Self-generated answers are not automatically trustworthy training labels. This paper examines how to steer multimodal self-learning with a grounded curriculum rather than relying unquestioningly on a model’s own rewards.",
-      "problem_solved": "When models generate both training questions and their own 'golden labels,' biased question rewards can undermine learning. The supplied abstract is truncated, so the full failure analysis and proposed solution cannot be confirmed.",
+      "key_insight": "Self-generated answers are not automatically trustworthy training labels. The paper argues that self-evolving multimodal models need guidance on both what to trust and what to learn.",
+      "problem_solved": "In label-free multimodal training, biased question generation and potentially unreliable self-defined labels can undermine learning. The supplied abstract identifies Proposer bias but cuts off before explaining it fully or naming the second failure mode.",
       "method": [
-        "Use a shared model backbone to create a Proposer that generates questions from visual inputs and a Solver that answers them.",
-        "Treat the Solver’s most frequent answer as a self-defined training label in a closed learning loop without human labels.",
-        "Investigate reward reliability and Proposer bias; the title indicates a grounded learning curriculum, but its mechanisms are missing from the excerpt."
+        "Use a Proposer and Solver derived from a shared backbone in a closed training loop.",
+        "Have the Proposer generate questions from visual inputs and use the Solver’s most frequent answer as a self-defined “golden label.”",
+        "Introduce a grounded learning curriculum to steer self-evolution; its specific mechanisms are not available in the truncated abstract."
       ],
-      "impact": "For practitioners, the central lesson is to scrutinize synthetic questions and model-generated labels before using them for training. More trustworthy self-learning could reduce dependence on human annotation, although the excerpt provides no results demonstrating this.",
+      "impact": "The work highlights why practitioners should scrutinize self-reward signals rather than equate answer frequency with correctness. A trustworthy curriculum could support learning with less human labeling, but the provided excerpt contains no evaluation results.",
       "visual_elements": [
-        "Closed-loop diagram: image → Proposer → question → Solver → majority answer → training feedback.",
-        "Warning icon beside the majority answer: 'Consensus does not guarantee correctness.'",
-        "Reward-bias illustration showing how question selection can steer learning toward unreliable examples.",
-        "Curriculum roadmap labeled 'What to trust' and 'What to learn,' with implementation details marked as unavailable."
+        "Closed-loop diagram: visual input → Proposer → question → Solver → self-defined label → training.",
+        "Answer-frequency chart showing how the most common answer becomes the training label.",
+        "Warning icon at question generation to highlight Proposer bias.",
+        "Two decision gates labeled “What to trust?” and “What to learn?” to illustrate the curriculum’s guiding questions."
       ],
       "hashtags": [
         "#MultimodalAI",
         "#SelfEvolvingModels",
         "#CurriculumLearning",
-        "#SyntheticData",
-        "#TrustworthyAI"
+        "#TrustworthyAI",
+        "#SelfSupervisedLearning"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -239,7 +240,7 @@
           "url": "https://arxiv.org/pdf/2612.29446v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:02.787266"
+      "generated_at": "2026-12-20T11:22:54.984174"
     }
   },
   {
@@ -265,26 +266,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-amomo_the_future_as_a_query_for_world_motion_models.yaml",
     "infographic": {
-      "key_insight": "AMoMo uses future-frame tokens as queries to help predict contact and subsequent metric 3D motion from a single RGB image and a language instruction. It extracts motion-relevant information from a pretrained video model without generating future images.",
-      "problem_solved": "Inferring where contact will occur and how a scene will move in 3D from just one image and a natural-language instruction.",
+      "key_insight": "AMoMo uses representations of the future as queries to predict contact and subsequent metric 3D motion from one RGB image and a language instruction. It reads attention inside a pretrained video diffusion transformer without generating future images.",
+      "problem_solved": "Predicting where contact will occur and how objects will move in 3D from a single image and an instruction, rather than first synthesizing a future video.",
       "method": [
-        "Run a pretrained video diffusion transformer once, using future tokens to query the observed image.",
-        "Aggregate future-to-observed attention on the image grid and fuse it with instruction-conditioned features from the observed frame.",
-        "Combine the resulting features with observed depth in a decoder for contact and metric 3D motion prediction; the supplied abstract ends before the full decoder description."
+        "Run a pretrained video diffusion transformer once and aggregate attention from future tokens to observed-image tokens.",
+        "Fuse this spatial attention readout with instruction-conditioned features from the observed frame.",
+        "Combine the fused representation with observed depth in a decoder for contact and metric 3D motion prediction; the supplied abstract is truncated before the decoder details."
       ],
-      "impact": "The approach suggests a way to reuse pretrained video models for spatial motion prediction without synthesizing future frames. This could support instruction-driven scene understanding and robotic planning, though the supplied abstract provides no performance results.",
+      "impact": "The approach suggests a way to reuse video-model representations for instruction-guided physical prediction without rendering future frames. This could support robotics and scene interaction, although the supplied abstract provides no performance results.",
       "visual_elements": [
-        "Input panel: one RGB image alongside a language-instruction bubble.",
-        "Attention diagram: future-token queries pointing back to a heatmap over the observed image.",
-        "Pipeline: attention readout + instruction-conditioned features + depth → decoder.",
-        "Output illustration: highlighted contact regions and 3D motion arrows, with a 'no future-image generation' badge."
+        "Input panel showing one RGB image alongside a language instruction.",
+        "Attention diagram showing future-query tokens pointing back to the observed image grid.",
+        "Pipeline illustrating attention aggregation, instruction-feature fusion, and depth-informed decoding.",
+        "Output illustration with highlighted contact regions and 3D motion arrows."
       ],
       "hashtags": [
         "#AMoMo",
         "#WorldModels",
-        "#MotionPrediction",
         "#VideoDiffusion",
-        "#3DVision"
+        "#3DMotion",
+        "#PhysicalAI"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -300,7 +301,7 @@
           "url": "https://arxiv.org/pdf/2612.29449v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:12.856019"
+      "generated_at": "2026-12-20T11:23:03.163884"
     }
   },
   {
@@ -326,19 +327,19 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-on_post_hoc_dimensionality_reduction_of_text_embeddings.yaml",
     "infographic": {
-      "key_insight": "This paper systematically studies how to shrink existing text embeddings after they are generated, targeting lower storage and computational costs. The provided abstract is incomplete, so specific performance findings and details of the introduced GeoPre method are unavailable.",
-      "problem_solved": "Text embeddings can contain hundreds or thousands of dimensions, making large-scale storage and downstream processing resource-intensive.",
+      "key_insight": "The paper systematically studies how text embeddings can be reduced in size after they are generated, comparing methods across embedding models, compression ratios, and downstream tasks. The provided abstract is incomplete, so specific findings and details of the introduced GeoPre contribution are unavailable.",
+      "problem_solved": "High-dimensional text embeddings require substantial storage and computation, making large-scale retrieval, clustering, classification, and semantic search costly.",
       "method": [
         "Compare post-hoc dimensionality reduction methods across multiple modern text embedding backbones.",
-        "Evaluate different compression ratios and downstream tasks to examine efficiency–quality trade-offs.",
-        "Introduce GeoPre as an additional contribution; its design is not described in the provided excerpt."
+        "Evaluate different compression ratios across downstream NLP tasks.",
+        "Introduce an additional contribution called GeoPre, whose description is cut off in the supplied abstract."
       ],
-      "impact": "The study could help practitioners choose how aggressively to compress embeddings for retrieval, clustering, classification, and semantic search. Its practical value lies in understanding potential resource savings alongside changes in task quality.",
+      "impact": "The study could help practitioners evaluate trade-offs between embedding size and downstream task quality when designing more efficient NLP systems. The supplied excerpt does not establish which methods perform best or quantify potential savings.",
       "visual_elements": [
-        "Before-and-after diagram showing a high-dimensional embedding compressed into a shorter vector.",
-        "Evaluation grid linking embedding backbones, reduction methods, compression ratios, and downstream tasks.",
-        "Conceptual trade-off chart contrasting retained task quality with embedding size, clearly labeled as illustrative.",
-        "Storage and compute icons paired with retrieval, clustering, and classification icons."
+        "Before-and-after diagram showing a high-dimensional embedding compressed into a smaller vector.",
+        "Evaluation matrix linking embedding backbones, reduction methods, compression ratios, and downstream tasks.",
+        "Conceptual trade-off chart with embedding size on one axis and task quality on the other, without invented results.",
+        "Storage and compute icons alongside retrieval, clustering, classification, and semantic search icons."
       ],
       "hashtags": [
         "#TextEmbeddings",
@@ -361,7 +362,7 @@
           "url": "https://arxiv.org/pdf/2612.29450v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:10.520012"
+      "generated_at": "2026-12-20T11:23:01.046672"
     }
   },
   {
@@ -387,26 +388,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-crowddirector_controllable_multi_human_motion_generation_via_sparse_social_coord.yaml",
     "infographic": {
-      "key_insight": "Coordinate the group in a compact representation rather than generating everyone's full-body motion together. This separates social coordination from the complexity of individual body movements.",
-      "problem_solved": "Multi-person motion generation must capture both individual behavior and group coordination. Pairwise approaches limit group-wide coordination, while joint full-body generation becomes more complex as the group grows.",
+      "key_insight": "Coordinating a group does not require generating every person's detailed body motion jointly. CrowdDirector instead models social coordination in a compact motion space.",
+      "problem_solved": "Multi-person motion generation must balance believable individual behavior with coherent group interactions. Pairwise approaches limit global coordination, while jointly generating everyone's full-body motion becomes more complex as groups grow.",
       "method": [
-        "Use a hierarchical generation approach to separate group-level coordination from individual motion.",
-        "Model social coordination jointly in a compact, socially expressive motion space.",
-        "Avoid jointly synthesizing every person's full-body motion. The provided abstract is truncated, so implementation details are unavailable."
+        "Use a hierarchical generation approach to separate group-level coordination from detailed individual motion.",
+        "Jointly model social coordination in a compact, socially expressive motion space.",
+        "Avoid jointly synthesizing every person's full-body motion. Further implementation details are unavailable in the truncated abstract."
       ],
-      "impact": "This approach could make controllable crowd animation more manageable by focusing joint modeling on social coordination. The provided excerpt does not include results establishing performance or scalability gains.",
+      "impact": "This approach offers a way to organize multi-person motion generation around group coordination without coupling every full-body detail. It could support more manageable crowd-animation systems, though the provided excerpt includes no experimental results.",
       "visual_elements": [
-        "Hierarchy diagram: compact group coordination above individual full-body motion.",
-        "Crowd illustration with sparse connections highlighting social relationships.",
-        "Three-panel comparison: pairwise interactions, joint full-body generation, and compact joint coordination.",
-        "Group-size illustration showing how full-body modeling complexity grows with more people."
+        "Side-by-side diagram: isolated pairwise interactions versus a coordinated group.",
+        "Hierarchy diagram: compact social coordination above individual full-body motion.",
+        "Crowd illustration with sparse links highlighting social relationships.",
+        "Conceptual comparison of joint full-body generation and compact coordination as group size increases, without numerical claims."
       ],
       "hashtags": [
         "#CrowdDirector",
         "#MotionGeneration",
-        "#HumanMotion",
         "#GenerativeAI",
-        "#CrowdAnimation"
+        "#HumanAnimation",
+        "#SocialCoordination"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -422,7 +423,7 @@
           "url": "https://arxiv.org/pdf/2612.29413v1"
         }
       ],
-      "generated_at": "2026-12-19T11:13:50.028245"
+      "generated_at": "2026-12-20T11:22:43.395561"
     }
   },
   {
@@ -448,26 +449,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-accelerating_video_world_models_at_the_edge_via_defect_adaptive_reanchoring.yaml",
     "infographic": {
-      "key_insight": "The Defect-Adaptive Reanchoring Controller (DARC) uses each fresh model evaluation both to anchor predictions and to check the forecast it replaces. This training-free approach aims to reduce costly evaluations while accounting for errors introduced by skipping them.",
-      "problem_solved": "Video world models require many expensive neural evaluations during sampling. Caching can reduce computation, but approximate outputs change the subsequent trajectory, and their errors cannot be directly observed when evaluations are skipped.",
+      "key_insight": "DARC makes each fresh neural evaluation do double duty: it anchors predictions of model outputs and reveals the error in the prediction it replaces. This training-free feedback approach aims to make cached video generation more reliable.",
+      "problem_solved": "Video world models require many costly neural evaluations. Skipping evaluations through caching saves computation, but approximation errors alter later sampling steps and remain unobserved while evaluations are skipped.",
       "method": [
-        "Use fresh neural evaluations as anchors for predicting complete model outputs.",
-        "Compare each fresh evaluation with the forecast it replaces to obtain error feedback.",
-        "Use defect-adaptive reanchoring to manage approximation along the sampling trajectory without additional training."
+        "Use the Defect-Adaptive Reanchoring Controller (DARC), which requires no additional training.",
+        "Use fresh evaluations as anchors for predicting complete model outputs between evaluations.",
+        "Compare fresh evaluations with the forecasts they replace to obtain feedback on prediction error."
       ],
-      "impact": "DARC targets more efficient video world model inference, potentially benefiting compute-constrained edge deployments. The supplied abstract is truncated, so measured speedups and output-quality trade-offs are not available.",
+      "impact": "DARC targets lower inference costs for video world models, potentially making deployment on resource-constrained edge devices more practical. The provided abstract is truncated, so specific speedups and quality results are unavailable.",
       "visual_elements": [
-        "Sampling timeline distinguishing fresh evaluations from predicted outputs.",
-        "Dual-role anchor diagram showing one evaluation supporting both prediction and error feedback.",
-        "Trajectory illustration showing how approximation errors can accumulate between anchors.",
-        "Edge-device icon paired with a computation-reduction graphic."
+        "Sampling timeline showing fresh neural evaluations interspersed with predicted outputs.",
+        "Feedback-loop diagram: predict → evaluate → measure prediction error → reanchor.",
+        "Trajectory illustration showing how approximation errors can accumulate between fresh evaluations.",
+        "Edge-device icon paired with compute-cost and video-quality symbols to illustrate the deployment trade-off."
       ],
       "hashtags": [
         "#VideoWorldModels",
         "#EdgeAI",
         "#EfficientInference",
         "#AdaptiveCaching",
-        "#TrainingFree"
+        "#DARC"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -483,7 +484,7 @@
           "url": "https://arxiv.org/pdf/2612.29444v1"
         }
       ],
-      "generated_at": "2026-12-19T11:13:59.914015"
+      "generated_at": "2026-12-20T11:22:52.555762"
     }
   },
   {
@@ -509,26 +510,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-self_sparsifying_representations_in_joint_embedding_predictive_architectures.yaml",
     "infographic": {
-      "key_insight": "Extremely sparse JEPA representations may lose performance because they are difficult to train—not because sparse representations are inherently inadequate. S²-JEPA introduces self-paced sparsification guided by loss curvature.",
-      "problem_solved": "Aggressive sparsification in Rectified LpJEPA shrinks gradients and limits the early formation of informative features, degrading performance at extreme sparsity.",
+      "key_insight": "Extremely sparse representations can perform poorly because they are difficult to train—not necessarily because they lack useful information. S²-JEPA introduces self-paced sparsification guided by loss curvature to address this optimization challenge.",
+      "problem_solved": "Aggressive sparsity in Rectified LpJEPA shrinks gradients and hinders the early formation of informative features, degrading performance at extreme sparsity.",
       "method": [
-        "Identify optimization difficulties as a major source of performance degradation under extreme sparsity.",
+        "Identify weak gradients and disrupted early feature learning as major contributors to performance degradation.",
         "Introduce S²-JEPA, a self-sparsifying joint-embedding predictive architecture.",
-        "Use loss curvature to pace sparsification; the supplied abstract is incomplete, so further mechanism details and results are unavailable."
+        "Use loss curvature to pace sparsification; further mechanism details are unavailable in the truncated abstract."
       ],
-      "impact": "The approach suggests a way to train highly sparse representations while preserving opportunities for useful features to emerge. Quantitative benefits cannot be assessed from the supplied abstract excerpt.",
+      "impact": "The approach suggests a way to train highly sparse representations without imposing extreme sparsity too early. Practitioners should note that the provided abstract does not include quantitative results or efficiency measurements.",
       "visual_elements": [
-        "Side-by-side feature grids contrasting dense, abruptly sparsified, and gradually sparsified representations.",
-        "Conceptual training timeline showing sparsification paced by loss curvature.",
-        "Diagram connecting aggressive sparsity to smaller gradients and limited early feature formation.",
-        "JEPA schematic highlighting the self-sparsification mechanism."
+        "Side-by-side activation grids showing dense, moderately sparse, and extremely sparse representations.",
+        "Causal diagram: aggressive sparsity → smaller gradients → weaker early feature learning.",
+        "Conceptual training timeline contrasting immediate extreme sparsity with paced sparsification.",
+        "Feedback-loop diagram linking loss curvature to sparsification control."
       ],
       "hashtags": [
         "#SelfSupervisedLearning",
         "#JEPA",
         "#SparseRepresentations",
         "#RepresentationLearning",
-        "#EfficientAI"
+        "#DeepLearning"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -544,7 +545,7 @@
           "url": "https://arxiv.org/pdf/2612.29447v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:08.487312"
+      "generated_at": "2026-12-20T11:22:59.205500"
     }
   },
   {
@@ -570,25 +571,25 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-17-arxiv-frontiercutbench_benchmarking_ai_agents_for_professional_video_editing_and_creat.yaml",
     "infographic": {
-      "key_insight": "FrontierCutBench evaluates whether AI agents can complete the full video-production workflow—from understanding raw footage to rendering a finished video—rather than handling isolated editing subtasks.",
-      "problem_solved": "Existing benchmarks focus on visual subtasks, short-clip edits, or text-only proxies, leaving a gap in evaluating end-to-end video editing and creation.",
+      "key_insight": "FrontierCutBench evaluates whether AI agents can complete video production from raw footage to a finished render, rather than handle isolated editing subtasks. It includes 225 real-world tasks across 9 categories.",
+      "problem_solved": "Existing benchmarks focus on visual subtasks, short-clip edits, or text-only proxies, leaving end-to-end video production skills insufficiently evaluated.",
       "method": [
-        "Introduce 225 real-world tasks across 9 categories covering video editing and creation.",
-        "Include everyday post-production on short-to-long audiovisual footage and frontier Code2Video tasks.",
-        "Evaluate workflows requiring footage comprehension, cut planning, code or editing-tool use, and final rendering."
+        "Introduce 225 real-world tasks across 9 categories of video editing and creation.",
+        "Cover everyday post-production using short-to-long audiovisual footage, alongside Code2Video tasks.",
+        "Evaluate the complete workflow: understand multimodal footage, plan cuts, use code or editing tools, and render a finished video."
       ],
-      "impact": "The benchmark offers practitioners a more realistic framework for assessing video-editing agents beyond isolated capabilities. The provided abstract is truncated and does not report experimental results.",
+      "impact": "The benchmark gives practitioners a more realistic framework for evaluating video-production agents beyond isolated capabilities. The supplied abstract is truncated and does not provide performance results.",
       "visual_elements": [
-        "Workflow diagram: raw footage → comprehension → cut planning → tool execution → finished video.",
-        "Prominent counters highlighting 225 tasks and 9 categories.",
-        "Comparison graphic contrasting isolated-subtask benchmarks with end-to-end production.",
-        "Video timeline paired with code and rendering icons to illustrate editing and Code2Video workflows."
+        "Workflow diagram: raw footage → multimodal understanding → cut planning → tool execution → finished render.",
+        "Large numeric badges highlighting 225 tasks and 9 categories.",
+        "Side-by-side comparison of isolated-subtask benchmarks and end-to-end production evaluation.",
+        "Filmstrip, audio waveform, code window, and render icons representing the required capabilities."
       ],
       "hashtags": [
         "#FrontierCutBench",
         "#AIAgents",
         "#VideoEditing",
-        "#Code2Video",
+        "#MultimodalAI",
         "#AIBenchmarks"
       ],
       "model": "gpt-6.1-sol",
@@ -605,7 +606,7 @@
           "url": "https://arxiv.org/pdf/2612.29424v1"
         }
       ],
-      "generated_at": "2026-12-19T11:13:53.287802"
+      "generated_at": "2026-12-20T11:22:45.512783"
     }
   },
   {
@@ -758,25 +759,25 @@
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-soft_yet_effective_robots_via_holistic_co_design.yaml",
     "infographic": {
       "key_insight": "Soft robots may perform better when their physical design, control and evaluation are developed together. This Perspective advocates holistic co-design supported by prototyping and performance assessment, rather than reporting a single experimental breakthrough.",
-      "problem_solved": "Designing soft robots that turn flexibility into reliable, useful performance requires coordinating design choices and evaluating them against task needs.",
+      "problem_solved": "Designing soft robots that are compliant yet effective requires coordinating interconnected design choices and evaluating how well the complete robot performs.",
       "method": [
-        "Use evaluation to identify performance gaps and guide design decisions.",
-        "Prototype and iteratively refine soft robotic systems.",
-        "Apply holistic co-design to develop the robot’s physical structure and control together."
+        "Use holistic co-design to develop the robot’s physical structure and control together.",
+        "Build prototypes to test design ideas and inform iterative improvements.",
+        "Use performance evaluation to guide and compare design decisions."
       ],
-      "impact": "For AI/ML practitioners working in robotics, the Perspective highlights the importance of developing control approaches alongside robot hardware. It positions evaluation and physical prototyping as essential complements to algorithm development.",
+      "impact": "For AI/ML practitioners working in robotics, the Perspective highlights the importance of developing controllers alongside the bodies they control. It encourages evaluating learning and control methods as part of an integrated physical system.",
       "visual_elements": [
-        "Circular workflow linking evaluation, prototyping and co-design.",
-        "Soft robot illustration with connected callouts for structure, control and task.",
-        "Side-by-side schematic contrasting separate design stages with integrated co-design.",
-        "Task-centered diagram showing how performance feedback informs design revisions."
+        "A circular workflow linking co-design, prototyping, evaluation and refinement.",
+        "A soft-robot illustration showing the connection between physical structure and control.",
+        "A side-by-side schematic contrasting separate design stages with integrated co-design.",
+        "A feedback-loop diagram showing evaluation results informing the next prototype."
       ],
       "hashtags": [
         "#SoftRobotics",
-        "#CoDesign",
+        "#RobotCoDesign",
         "#EmbodiedAI",
-        "#RobotLearning",
-        "#RoboticsEvaluation"
+        "#RobotEvaluation",
+        "#RoboticsResearch"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -796,7 +797,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01357-y"
         }
       ],
-      "generated_at": "2026-12-19T11:14:20.316135"
+      "generated_at": "2026-12-20T11:23:11.406424"
     }
   },
   {
@@ -826,25 +827,25 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-methodological_guidelines_for_reproducible_empirical_research_with_large_languag.yaml",
     "infographic": {
-      "key_insight": "Studying LLMs as research subjects requires methodological standards, not just clever prompts. This paper proposes guidelines adapted from behavioural sciences and statistics to improve reproducibility and the quality of conclusions.",
-      "problem_solved": "LLMs-as-subjects research needs consistent methods so findings can be reproduced and researchers can draw well-supported conclusions from model responses.",
+      "key_insight": "Studying LLMs as research subjects requires rigorous, reproducible methods. This paper proposes guidelines that adapt behavioural science and statistical standards to improve the reliability of LLM research.",
+      "problem_solved": "Research on LLM behaviour needs methodological standards that support reproducible findings and well-founded inferences.",
       "method": [
-        "Adapt methodological standards from behavioural sciences to research that treats LLMs as subjects.",
-        "Apply statistical principles to strengthen the quality of inferences.",
-        "Propose guidelines focused on reproducibility and research quality."
+        "Treat LLMs as research subjects when designing empirical studies.",
+        "Adapt methodological standards from behavioural sciences and statistics.",
+        "Propose guidelines aimed at improving reproducibility and the quality of conclusions."
       ],
-      "impact": "For AI/ML practitioners, the guidelines offer a foundation for more rigorous studies of model behaviour. More reproducible research can support better-informed comparisons and interpretations of LLM outputs.",
+      "impact": "For AI/ML practitioners, these guidelines offer a framework for designing more reproducible studies of model behaviour and drawing better-supported conclusions.",
       "visual_elements": [
-        "A bridge diagram linking behavioural sciences and statistics to LLM research.",
-        "A workflow showing study design → model interaction → analysis → replication.",
-        "A checklist icon representing methodological guidelines.",
-        "Repeated-study icons illustrating reproducibility across research runs."
+        "Bridge diagram connecting behavioural science and statistics to LLM research.",
+        "Workflow showing study design → empirical testing → statistical inference → reproducibility.",
+        "Checklist icon representing methodological guidelines.",
+        "Repeated-study illustration showing reproducibility as a research goal."
       ],
       "hashtags": [
         "#LLMResearch",
         "#Reproducibility",
         "#ResearchMethods",
-        "#BehaviouralScience",
+        "#BehavioralScience",
         "#ResponsibleAI"
       ],
       "model": "gpt-6.1-sol",
@@ -865,7 +866,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01355-0"
         }
       ],
-      "generated_at": "2026-12-19T11:14:27.876310"
+      "generated_at": "2026-12-20T11:23:18.776377"
     }
   },
   {
@@ -957,25 +958,25 @@
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-cumulative_agentic_skill_creation_through_autonomous_development_and_evolution.yaml",
     "infographic": {
       "key_insight": "CASCADE is a self-evolving multi-agent system that builds and consolidates scientific research skills through continuous learning and self-reflection. The supplied abstract reports that it outperforms Claude Code, Codex and OpenClaw on a materials science and chemistry benchmark.",
-      "problem_solved": "How can AI research agents accumulate reusable skills over time rather than approach each scientific task in isolation?",
+      "problem_solved": "How can AI research agents accumulate and refine reusable skills over time, rather than approach each scientific task in isolation?",
       "method": [
-        "Use multiple agents to carry out scientific research tasks.",
-        "Develop skills autonomously through continuous learning and self-reflection.",
-        "Consolidate accumulated skills for reuse and evaluate performance on materials science and chemistry tasks."
+        "Use a multi-agent system to carry out scientific research tasks.",
+        "Develop and consolidate skills through continuous learning and self-reflection.",
+        "Evaluate performance against Claude Code, Codex and OpenClaw on a materials science and chemistry benchmark."
       ],
-      "impact": "The work highlights cumulative skill development as a promising direction for scientific AI agents. For practitioners, it suggests evaluating not just immediate task performance but also how effectively agents retain and reuse learned capabilities.",
+      "impact": "CASCADE suggests that cumulative skill development could make scientific AI agents more capable over time. For practitioners, it highlights skill reuse and self-reflection as promising design principles, although the supplied abstract provides no performance figures or implementation details.",
       "visual_elements": [
         "Learning-loop diagram: research task → skill development → self-reflection → skill consolidation → next task.",
-        "Multi-agent network connected to a growing shared skill library.",
-        "Qualitative comparison panel highlighting the reported advantage over Claude Code, Codex and OpenClaw, without inventing numerical scores.",
-        "Molecule and crystal icons representing the chemistry and materials science evaluation domains."
+        "Growing skill-library graphic illustrating knowledge accumulated across tasks.",
+        "Multi-agent network surrounding chemistry and materials science icons.",
+        "Benchmark comparison panel naming the four systems, with CASCADE marked as the reported leader and no invented scores."
       ],
       "hashtags": [
         "#AgenticAI",
         "#MultiAgentSystems",
         "#ContinualLearning",
         "#AIForScience",
-        "#ScientificDiscovery"
+        "#MaterialsInformatics"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -995,7 +996,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01350-5"
         }
       ],
-      "generated_at": "2026-12-19T11:14:24.393200"
+      "generated_at": "2026-12-20T11:23:15.276573"
     }
   },
   {
@@ -1025,26 +1026,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-from_implicit_learning_to_explicit_structural_constraints_for_efficient_protein.yaml",
     "infographic": {
-      "key_insight": "ProteinSage brings predicted structural relationships directly into protein language model pretraining, rather than relying only on implicit learning from sequences. The paper reports improved structural representations and efficiency, supporting sequence-only discovery of experimentally validated rhodopsins.",
-      "problem_solved": "Learning protein structure indirectly from sequence data can be inefficient. This work addresses how to make structural knowledge an explicit part of pretraining while retaining sequence-only use for discovery.",
+      "key_insight": "ProteinSage brings predicted relationships within protein structures directly into pretraining, rather than leaving the model to learn them implicitly. This improves structural representations and efficiency while supporting protein discovery from sequences alone.",
+      "problem_solved": "Protein language models need to capture structural information from amino acid sequences. ProteinSage addresses how to learn these relationships more explicitly and efficiently.",
       "method": [
-        "Incorporate predicted relationships within protein structures into language model pretraining.",
-        "Use explicit structural constraints to guide representation learning.",
-        "Apply the resulting model to sequence-only rhodopsin discovery, with experimental validation of discovered candidates."
+        "Incorporate predicted structural relationships as explicit constraints during protein language model pretraining.",
+        "Use this structure-guided training to improve learned protein representations and modeling efficiency.",
+        "Apply the model to sequence-only discovery of rhodopsins, with experimental validation of discovered candidates."
       ],
-      "impact": "For AI/ML practitioners, ProteinSage illustrates how domain-specific structural constraints can improve representation quality and modeling efficiency. It also connects pretraining improvements to experimentally validated biological discovery.",
+      "impact": "For AI/ML practitioners, ProteinSage illustrates how domain-specific constraints can improve representation learning and efficiency. Its experimentally validated rhodopsin discovery connects model improvements to biological applications.",
       "visual_elements": [
-        "Side-by-side diagram: sequence-only implicit learning versus structurally guided pretraining.",
-        "Protein sequence with arcs linking residues to illustrate predicted structural relationships.",
-        "Workflow: structural guidance → ProteinSage pretraining → sequence-only screening → experimental validation.",
-        "Rhodopsin membrane-protein icon highlighting the discovery application."
+        "Side-by-side diagram contrasting implicit sequence learning with explicit structural constraints.",
+        "Training pipeline: amino acid sequence + predicted structural relationships → ProteinSage → protein representations.",
+        "Protein illustration with links highlighting relationships between distant sequence positions.",
+        "Discovery workflow: sequence-only screening → rhodopsin candidates → experimental validation."
       ],
       "hashtags": [
-        "#ProteinLanguageModels",
         "#ProteinSage",
-        "#StructuralBiology",
-        "#AIForScience",
-        "#RepresentationLearning"
+        "#ProteinLanguageModels",
+        "#StructureAwareAI",
+        "#EfficientAI",
+        "#ProteinDiscovery"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -1064,7 +1065,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01344-3"
         }
       ],
-      "generated_at": "2026-12-19T11:14:22.373294"
+      "generated_at": "2026-12-20T11:23:13.192569"
     }
   },
   {
@@ -1277,23 +1278,23 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-a_thank_you_to_our_referees.yaml",
     "infographic": {
-      "key_insight": "As AI tools become common across scientific work, human judgement, expertise and community engagement remain essential to trustworthy peer review. This piece offers reflection and guidance rather than a new technical breakthrough.",
-      "problem_solved": "Addresses how to maintain trust and meaningful human oversight in peer review as AI use expands.",
+      "key_insight": "As AI tools become common across science, human judgment, expertise, and community engagement remain essential to trustworthy peer review. This editorial reflection emphasizes those values rather than reporting a new technical breakthrough.",
+      "problem_solved": "Addresses how to maintain trust and meaningful human oversight in peer review as AI use expands throughout the scientific process.",
       "method": [
-        "Reflects on AI's growing role in the scientific process, including peer review.",
-        "Highlights the enduring value of human expertise and community participation.",
-        "Offers guidance for referees; specific recommendations are not detailed in the abstract."
+        "Reflects on AI's growing role in scientific work, including peer review.",
+        "Highlights the enduring importance of human expertise, judgment, and community participation.",
+        "Offers guidance for referees; the supplied abstract does not specify individual recommendations."
       ],
-      "impact": "For AI/ML practitioners who publish or review research, the piece emphasizes that AI assistance should not displace expert judgement and responsibility for scientific quality.",
+      "impact": "For AI/ML practitioners who publish or review research, the piece underscores that AI assistance does not replace expert evaluation and responsibility for scientific quality.",
       "visual_elements": [
-        "Human reviewer and AI assistant icons, with the reviewer representing judgement and responsibility.",
-        "Three pillars of scientific trust: human judgement, expertise and community engagement.",
-        "Scientific workflow diagram highlighting peer review as one stage where AI tools are used.",
-        "Thank-you badge recognizing referees' contributions to research quality."
+        "Human reviewer and AI assistant icons beside a research manuscript.",
+        "A scientific workflow with peer review highlighted as a key human-judgment checkpoint.",
+        "Three pillars labeled 'Judgment,' 'Expertise,' and 'Community' supporting 'Trust in Science.'",
+        "A reviewer guidance checklist, without attributing specific recommendations beyond the abstract."
       ],
       "hashtags": [
         "#PeerReview",
-        "#HumanJudgement",
+        "#HumanJudgment",
         "#AIInScience",
         "#ResearchIntegrity",
         "#ScientificCommunity"
@@ -1316,7 +1317,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01371-0"
         }
       ],
-      "generated_at": "2026-12-19T11:14:14.727871"
+      "generated_at": "2026-12-20T11:23:04.942042"
     }
   },
   {
@@ -1346,26 +1347,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-16-nature-aeroace_achieves_uav_control_with_temporal_force_gated_encoding_and_an_expert_di.yaml",
     "infographic": {
-      "key_insight": "AeroACE combines force-gated temporal encoding with an expert dictionary that links training environments to their optimal network parameters, providing a structured approach to UAV control.",
-      "problem_solved": "Controlling unmanned aerial vehicles requires accounting for changing dynamics over time and differences between operating environments.",
+      "key_insight": "AeroACE combines force-gated temporal encoding with an expert dictionary that links training environments to their optimal network parameters. The approach brings together time-dependent information and environment-specific expertise for UAV control.",
+      "problem_solved": "Controlling unmanned aerial vehicles across different operating environments requires accounting for changing forces and adapting control behavior to the conditions.",
       "method": [
         "Use force-gated temporal encoding to represent time-dependent information relevant to UAV control.",
-        "Build a dictionary pairing training environments with their corresponding optimal network parameters.",
-        "Combine the temporal representation and expert dictionary within the AeroACE control method."
+        "Build an expert dictionary pairing training environments with their corresponding optimal network parameters.",
+        "Combine temporal encoding and environment-specific network expertise in the AeroACE control method."
       ],
-      "impact": "AeroACE offers AI/ML practitioners an architecture for combining temporal information with environment-specific control expertise. The supplied abstract does not report quantitative performance or generalization results.",
+      "impact": "For AI/ML practitioners, AeroACE illustrates an architecture combining temporal representation with environment-specific expertise for robotic control. The supplied abstract does not report quantitative performance or generalization results.",
       "visual_elements": [
-        "Pipeline diagram: UAV inputs → force-gated temporal encoder → expert dictionary network → control outputs.",
-        "Timeline illustrating force-gated encoding of sequential information.",
-        "Dictionary graphic pairing training environments with optimal network parameter sets.",
-        "UAV icon surrounded by distinct operating-environment illustrations."
+        "Pipeline diagram: UAV observations → force-gated temporal encoder → expert dictionary network → control outputs.",
+        "Timeline showing force information gating temporal features.",
+        "Dictionary graphic pairing distinct training environments with corresponding network parameter sets.",
+        "UAV icon surrounded by arrows representing forces and control actions."
       ],
       "hashtags": [
         "#AeroACE",
         "#UAVControl",
+        "#Robotics",
         "#TemporalEncoding",
-        "#RobotLearning",
-        "#ArtificialIntelligence"
+        "#MachineLearning"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -1385,7 +1386,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01348-z"
         }
       ],
-      "generated_at": "2026-12-19T11:14:26.150860"
+      "generated_at": "2026-12-20T11:23:17.265837"
     }
   },
   {
@@ -1533,25 +1534,25 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-15-arxiv-the_case_for_machine_cognition.yaml",
     "infographic": {
-      "key_insight": "AI systems show seemingly cognitive abilities alongside distinctly nonhuman failures. The paper argues for studying machine cognition more coherently across disciplines, rather than relying on disconnected definitions and standards.",
-      "problem_solved": "Research across machine learning, psychology, neuroscience, linguistics, and philosophy uses differing methods and evidence standards, making findings about AI cognition difficult to compare and sometimes contradictory.",
+      "key_insight": "AI systems show abilities that resemble cognition, such as analogy and planning, yet also make distinctly nonhuman errors. The paper highlights the need for clearer, more comparable ways to study these mixed capabilities.",
+      "problem_solved": "Research on AI cognition spans disciplines with different definitions, methods, and evidence standards, making findings difficult to compare and sometimes contradictory.",
       "method": [
-        "Examines cognitive descriptions of AI capabilities, including analogy, planning, and apparent theory of mind.",
-        "Highlights differences in disciplinary definitions, methods, and standards of evidence.",
-        "The supplied abstract is truncated, so specific methodological proposals and validation cannot be confirmed."
+        "Examine cognitive-like capabilities alongside failures unlike those seen in humans or animals.",
+        "Consider perspectives from machine learning, psychology, neuroscience, linguistics, and philosophy.",
+        "Highlight methodological fragmentation and the need for greater rigor; the truncated abstract does not specify a complete framework or experiments."
       ],
-      "impact": "For AI/ML practitioners, the framing highlights the need for clearer evaluation criteria and caution when interpreting human-like performance. More comparable evidence could help distinguish demonstrated capabilities from misleading cognitive analogies.",
+      "impact": "For AI/ML practitioners, the paper motivates more careful interpretation of cognitive claims and more consistent evaluation practices. The supplied excerpt does not establish a validated evaluation method or empirical breakthrough.",
       "visual_elements": [
-        "Hub-and-spoke diagram connecting machine cognition with the five contributing disciplines.",
-        "Split panel contrasting human-like capabilities with distinctly nonhuman failures.",
-        "Comparison grid illustrating differences in definitions, methods, and evidence standards.",
-        "Evaluation pipeline showing observed behavior, testing, and cautious interpretation."
+        "Split-panel illustration contrasting AI analogy and planning abilities with nonhuman failure patterns.",
+        "Five disciplinary icons converging on a central 'Machine Cognition' node.",
+        "Comparison grid showing differences in definitions, methods, and evidence standards.",
+        "Evaluation checklist emphasizing clear terminology, comparable tests, and cautious conclusions."
       ],
       "hashtags": [
         "#MachineCognition",
         "#AIEvaluation",
         "#CognitiveScience",
-        "#MachineLearning",
+        "#ArtificialIntelligence",
         "#InterdisciplinaryResearch"
       ],
       "model": "gpt-6.1-sol",
@@ -1568,7 +1569,7 @@
           "url": "https://arxiv.org/pdf/2612.25135v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:29.715961"
+      "generated_at": "2026-12-20T11:23:20.737967"
     }
   },
   {
@@ -1594,19 +1595,19 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-15-arxiv-theta_a_foundation_model_of_neural_networks.yaml",
     "infographic": {
-      "key_insight": "Theta learns from neural networks themselves rather than text, images, or code. It encodes and decodes network weights directly, reporting 2× weight compression.",
-      "problem_solved": "Neural-network weights are large and difficult to represent compactly. Theta addresses the challenge of learning a reusable representation of networks directly from their parameters.",
+      "key_insight": "Theta learns from neural networks themselves rather than text or images. It encodes and decodes network weights, reporting 2× compression.",
+      "problem_solved": "Neural network weights are large and difficult to represent compactly. Theta addresses this by learning a shared representation directly from the weights of many models.",
       "method": [
-        "Uses transformer autoencoders in three sizes: 200M, 1B, and 3B parameters.",
-        "Pretrains without labels on 170B weight tokens from 50,000 open-weight models, curated from over 3.2 million Hugging Face models.",
-        "Encodes network weights into a compressed representation and decodes them back into weights."
+        "Curate 50,000 open-weight models from a pool of more than 3.2 million models on Hugging Face.",
+        "Pretrain transformer autoencoders without labels on 170 billion weight tokens.",
+        "Build 200M-, 1B-, and 3B-parameter variants that encode weights into compressed representations and decode them back."
       ],
-      "impact": "Theta could give practitioners a reusable foundation for representing and compressing neural networks. The supplied abstract is truncated, so downstream benefits and reconstruction quality cannot be assessed from it.",
+      "impact": "Theta suggests a path toward more compact model storage and reusable representations of neural networks. The supplied abstract is truncated, so reconstruction quality and downstream benefits cannot be assessed here.",
       "visual_elements": [
-        "Pipeline diagram: neural-network weights → Theta encoder → 2× compressed representation → decoder → reconstructed weights.",
-        "Data-curation funnel: over 3.2 million models → 50,000 selected models → 170B weight tokens.",
-        "Three size badges comparing the 200M, 1B, and 3B parameter variants.",
-        "Side-by-side illustration: learning from text or images versus learning from neural-network weights."
+        "Pipeline: neural network weights → Theta encoder → compressed representation → decoder → reconstructed weights.",
+        "Dataset funnel: 3.2M+ candidate models → 50,000 curated models → 170B weight tokens.",
+        "Three model-size badges: 200M, 1B, and 3B parameters.",
+        "Compression graphic: two weight blocks reduced to one, labeled “Reported 2× compression.”"
       ],
       "hashtags": [
         "#Theta",
@@ -1629,7 +1630,7 @@
           "url": "https://arxiv.org/pdf/2612.25075v1"
         }
       ],
-      "generated_at": "2026-12-19T11:14:31.775835"
+      "generated_at": "2026-12-20T11:23:22.630618"
     }
   },
   {
@@ -2330,26 +2331,26 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-14-nature-user_aligned_optimization_of_a_compact_particle_accelerator.yaml",
     "infographic": {
-      "key_insight": "A Bayesian optimization method learns what users want from their feedback, rather than relying on a hand-crafted objective. In compact particle accelerator optimization, it outperforms hand-crafted objectives while reducing reward hacking.",
-      "problem_solved": "Fixed optimization objectives can miss users’ real goals, encouraging an automated system to improve its score without delivering the desired outcome.",
+      "key_insight": "A Bayesian optimization method learns what users want from their feedback and uses those preferences to tune a compact particle accelerator. The reported approach outperforms hand-crafted objectives while reducing reward hacking.",
+      "problem_solved": "Fixed optimization objectives can miss users’ real goals, leading automated systems to improve a numerical score without delivering the desired accelerator performance.",
       "method": [
-        "Learn the user’s goals directly from feedback during accelerator optimization.",
-        "Use a Bayesian approach to represent uncertainty about those goals.",
-        "Apply an uncertainty-aware policy to guide optimization toward user-aligned outcomes."
+        "Learn the user’s goals directly from feedback rather than relying solely on a hand-crafted objective.",
+        "Use Bayesian optimization to guide accelerator tuning toward those learned preferences.",
+        "Account for uncertainty in the decision policy to reduce reward hacking and support safer automation."
       ],
-      "impact": "The work highlights a way to align automated optimization with human intent in complex physical systems. For AI/ML practitioners, it shows the value of combining user feedback with uncertainty-aware decisions to support safer automation.",
+      "impact": "For AI/ML practitioners, the work highlights how feedback-driven objectives and uncertainty-aware decisions can better align physical-system optimization with user intent.",
       "visual_elements": [
-        "Feedback-loop diagram: user feedback → Bayesian model → accelerator settings → results → user.",
-        "Side-by-side illustration contrasting a fixed objective with a learned user goal.",
-        "Conceptual uncertainty plot showing how feedback refines the model’s understanding of user goals.",
-        "Accelerator icon paired with human-alignment and safety symbols."
+        "Feedback-loop diagram: user feedback → learned preferences → accelerator tuning → results → user feedback.",
+        "Side-by-side illustration contrasting optimization of a fixed score with optimization aligned to user goals.",
+        "Conceptual uncertainty plot showing how confidence informs tuning decisions.",
+        "Compact accelerator icon paired with user-alignment and safety symbols."
       ],
       "hashtags": [
         "#BayesianOptimization",
         "#HumanInTheLoop",
         "#AIAlignment",
         "#ParticleAccelerators",
-        "#SafeAI"
+        "#ScientificMachineLearning"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -2369,7 +2370,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01341-6"
         }
       ],
-      "generated_at": "2026-12-19T11:14:18.421113"
+      "generated_at": "2026-12-20T11:23:09.451260"
     }
   },
   {
@@ -3009,25 +3010,25 @@
     ],
     "source_file": "papers/weekly/2026-W50/2026-12-14-nature-efficient_task_generalization_and_human_like_face_perception_in_models_that_lear.yaml",
     "infographic": {
-      "key_insight": "Training on millions of face photographs does not necessarily teach AI to recognize faces from 3D shape alone. Learning face geometry through the emotions of just four individuals enabled task generalization and more human-like recognition errors.",
-      "problem_solved": "Face-recognition networks can struggle to use 3D facial geometry, revealing a gap between performance on photographs and human-like understanding of face shape.",
+      "key_insight": "Training on millions of face photographs does not guarantee that a model can recognize faces from 3D shape alone. Learning face geometry through the emotions of just four individuals enabled task generalization and more human-like errors.",
+      "problem_solved": "The gap between recognizing faces in photographs and learning facial geometry that supports recognition across tasks.",
       "method": [
         "Evaluate whether networks trained on millions of face photographs can recognize faces using only 3D shape.",
         "Train models to discriminate facial geometry using emotional expressions from just four individuals.",
         "Assess generalization to other tasks and whether model errors resemble human perceptual errors."
       ],
-      "impact": "The findings suggest that targeted training on facial geometry can support generalization that large-scale photo training alone may not provide. For practitioners, training objectives and data structure may matter as much as dataset size when building human-like face perception.",
+      "impact": "The findings suggest that training objectives and geometric information can matter more than dataset scale alone. For practitioners, targeted geometry learning offers a promising route toward more generalizable, human-like face perception.",
       "visual_elements": [
-        "Side-by-side illustration of a face photograph and its texture-free 3D shape.",
-        "Training contrast: millions of face photos versus expressions from four individuals.",
-        "Flow diagram linking geometry discrimination to task generalization and human-like errors.",
-        "Conceptual comparison of human and model error patterns, without invented numerical results."
+        "Side-by-side illustration of a face photograph and a texture-free 3D face.",
+        "Contrast diagram: millions of photographs versus emotional expressions from four individuals.",
+        "Training-to-transfer flowchart linking geometry discrimination to new face-perception tasks.",
+        "Human–model error comparison graphic highlighting shared perceptual mistakes."
       ],
       "hashtags": [
         "#FacePerception",
-        "#ComputerVision",
         "#GeometricLearning",
         "#TaskGeneralization",
+        "#ComputerVision",
         "#HumanLikeAI"
       ],
       "model": "gpt-6.1-sol",
@@ -3048,7 +3049,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01363-0"
         }
       ],
-      "generated_at": "2026-12-19T11:14:16.528275"
+      "generated_at": "2026-12-20T11:23:07.617640"
     }
   },
   {
