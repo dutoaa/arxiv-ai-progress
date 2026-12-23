@@ -1,24 +1,24 @@
 {
-  "key_insight": "StrideKV’s central idea is to reuse retrieved key–value (KV) cache entries across decoding steps instead of repeatedly selecting and loading them. Periodic retrieval aims to reduce data-movement overhead in batched long-context inference.",
-  "problem_solved": "Keeping the full KV cache in CPU memory saves GPU capacity, but repeatedly retrieving a query-specific GPU working set can dominate decoding—accounting for up to 77.1% of the critical path at a 60K-token context in the reported setting.",
+  "key_insight": "StrideKV explores reusing retrieved key–value (KV) cache entries across decoding steps instead of selecting and loading them every time. Its central idea is periodic reuse to reduce retrieval overhead in batched long-context inference.",
+  "problem_solved": "Keeping the full KV cache in CPU memory saves GPU memory, but repeatedly retrieving a small GPU working set can dominate decoding time—up to 77.1% of the critical path at 60K context.",
   "method": [
-    "Keep the full KV cache in CPU memory and a smaller, query-relevant working set on the GPU.",
-    "Periodically refresh the retrieved working set and reuse it across intervening decoding steps.",
-    "Target synchronous batched decoding, where adaptive, query-triggered refreshes face scaling bottlenecks; the supplied abstract is truncated before those bottlenecks and implementation details are explained."
+    "Keep the full KV cache in CPU memory and a small, query-relevant working set on the GPU.",
+    "Periodically reuse the retrieved working set across decoding steps to avoid redundant selection and loading.",
+    "Study retrieval frequency in synchronous batched decoding; the supplied abstract is truncated, so the exact scheduling mechanism and evaluation results are unavailable."
   ],
-  "impact": "Reducing retrieval frequency could improve long-context serving efficiency without keeping the entire KV cache on the GPU. The supplied excerpt does not include measured speedups or accuracy results.",
+  "impact": "Reducing retrieval overhead could make batched long-context inference faster while retaining a small GPU-resident cache. The provided excerpt does not establish measured speedups or quality trade-offs.",
   "visual_elements": [
-    "CPU-to-GPU memory diagram showing the full KV cache and the smaller GPU working set.",
-    "Decoding timeline contrasting repeated retrieval with periodic refresh and reuse.",
-    "Critical-path bar highlighting the reported 77.1% selection-and-loading overhead at 60K context.",
-    "Batched decoding grid showing shared refresh steps and intervening cache-reuse steps."
+    "CPU-to-GPU diagram showing the full KV cache and the smaller retrieved working set.",
+    "Decoding timeline contrasting retrieval at every step with periodic retrieval and reuse.",
+    "Critical-path bar highlighting up to 77.1% selection-and-loading overhead at 60K context.",
+    "Synchronized batch diagram showing multiple queries progressing through decoding steps."
   ],
   "hashtags": [
     "#StrideKV",
     "#KVCache",
     "#LongContext",
     "#LLMInference",
-    "#EfficientAI"
+    "#MLSystems"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.35527v1"
     }
   ],
-  "generated_at": "2026-12-22T13:10:50.723625"
+  "generated_at": "2026-12-23T12:53:16.541452"
 }

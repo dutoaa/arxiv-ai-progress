@@ -1,0 +1,38 @@
+{
+  "key_insight": "FuseSpec lets one model check the current batch of proposed tokens while drafting the next batch in the same forward pass. This unifies drafting and verification instead of relying on a separate lightweight drafter.",
+  "problem_solved": "Lightweight auxiliary drafting models can produce lower-quality token proposals, limiting the efficiency gains of speculative decoding.",
+  "method": [
+    "Keep the target model frozen and equip it with a LoRA adapter for parallel token drafting.",
+    "Combine verification of current proposals with drafting of next-round proposals in a single forward pass.",
+    "Reuse features produced during drafting; the provided abstract is truncated before the full mechanism is explained."
+  ],
+  "impact": "The approach aims to improve inference efficiency without maintaining a separate drafting model. The provided excerpt does not include benchmark results or measured speedups.",
+  "visual_elements": [
+    "Side-by-side diagrams: separate drafter and verifier versus FuseSpec’s unified model.",
+    "Pipeline timeline showing current-token verification and next-round drafting in one forward pass.",
+    "Model schematic showing a frozen target model with an attached LoRA adapter.",
+    "Token-flow illustration distinguishing proposed, accepted, and next-round tokens."
+  ],
+  "hashtags": [
+    "#SpeculativeDecoding",
+    "#LLMInference",
+    "#EfficientAI",
+    "#LoRA",
+    "#AIInfrastructure"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-12-22-arxiv-fusespec_draft_and_verify_in_parallel_with_a_unified_model_for_efficient_self_sp",
+  "paper_title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+  "paper_category": "Hardware/Infra",
+  "paper_date": "2026-12-22",
+  "paper_authors": "Marianne Arriola, Yonggan Fu, Nicolai Oswald, Jindong Jiang, Nima Fathi",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2612.37709v1"
+    }
+  ],
+  "generated_at": "2026-12-23T12:52:41.400031"
+}
