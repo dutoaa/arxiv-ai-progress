@@ -1,22 +1,22 @@
 {
-  "key_insight": "Instead of asking an LLM to execute an algorithm in text, ask it to encode one algorithmic step into a transformer's weights, then repeat that block. On Maze-Hard, the resulting 20K-weight model reportedly solved 100% of test mazes, versus 0% for gradient descent on the same architecture.",
-  "problem_solved": "LLMs can describe algorithms well but struggle to execute them reliably over long sequences of reasoning steps.",
+  "key_insight": "Instead of asking an LLM to execute an algorithm in text, ask it to encode one algorithmic step into transformer weights and repeat that block. The supplied abstract reports that a 20K-weight transformer solved 100% of Maze-Hard test mazes, while gradient descent on the same architecture achieved 0%.",
+  "problem_solved": "LLMs can explain algorithms but struggle to execute them reliably over long sequences of reasoning steps.",
   "method": [
-    "Use an LLM to write transformer-block weights that implement one algorithmic step.",
-    "Loop the block as many times as the input requires.",
-    "Evaluate on Maze-Hard and compare with gradient-based training on the same architecture."
+    "Use an LLM to write transformer weights that implement a single algorithmic step.",
+    "Repeat the resulting block in a loop for as many steps as the input requires.",
+    "Evaluate maze-solving performance against the same architecture trained with gradient descent."
   ],
-  "impact": "The reported results suggest that explicitly programming weights can enable reliable algorithm execution where conventional training fails. For practitioners, this motivates exploring compact, reusable computation blocks rather than relying only on text-based reasoning.",
+  "impact": "This suggests a compact alternative to text-based algorithm execution: use LLMs to construct reusable computation blocks. The reported result highlights how weight construction—not just architecture—can determine success on an algorithmic task.",
   "visual_elements": [
-    "Pipeline: LLM → programmed block weights → repeated computation → solution.",
-    "Loop diagram showing one transformer block reused across algorithmic steps.",
-    "Bar chart: Maze-Hard test success—100% for programmed weights versus 0% for gradient descent, both on the 20K-weight architecture.",
-    "Maze illustration with a highlighted solution path and a '20K weights' badge."
+    "Pipeline: LLM → algorithm-step weights → looped transformer → solution.",
+    "Loop diagram showing one shared transformer block executing repeatedly.",
+    "Bar chart: Maze-Hard test success—LLM-written weights 100%, gradient descent 0%, both using the same 20K-weight architecture.",
+    "Maze illustration showing a solution emerging across repeated computation steps."
   ],
   "hashtags": [
     "#LoopedTransformers",
-    "#WeightSpaceProgramming",
     "#AlgorithmicReasoning",
+    "#WeightSpaceProgramming",
     "#LLMs",
     "#EfficientAI"
   ],
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.41432v1"
     }
   ],
-  "generated_at": "2026-12-25T12:50:06.074457"
+  "generated_at": "2026-12-26T12:06:48.072316"
 }

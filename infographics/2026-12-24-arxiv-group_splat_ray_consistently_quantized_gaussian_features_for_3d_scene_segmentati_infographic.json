@@ -1,17 +1,17 @@
 {
-  "key_insight": "Group-Splat proposes ray-consistent quantization of Gaussian features to group 3D scene elements into coherent object instances. The supplied abstract is truncated, so detailed mechanisms and experimental results cannot be confirmed.",
-  "problem_solved": "Obtaining consistent instance annotations across multiple camera views is expensive, making it difficult to assign reliable object identities throughout a 3D Gaussian scene.",
+  "key_insight": "Group-Splat proposes ray-consistent quantization of Gaussian features to support coherent 3D scene segmentation. The goal is to give the same object a consistent identity across viewpoints.",
+  "problem_solved": "Consistent multi-view instance annotations are costly to obtain. Methods therefore use 2D pseudo-labels to supervise 3D Gaussian features, creating a need to reconcile view-dependent labels into coherent 3D instances.",
   "method": [
-    "Represent the scene with 3D Gaussian Splatting and attach learnable features to individual Gaussians.",
-    "Use 2D pseudo-labels from zero-shot tracking models to supervise features and lift object identities into 3D.",
-    "Introduce ray-consistent feature quantization, as indicated by the title; the supplied excerpt does not explain its implementation."
+    "Represent the scene with 3D Gaussian Splatting, augmenting each Gaussian with a learnable feature vector.",
+    "Use 2D instance pseudo-labels from zero-shot tracking models as supervision instead of costly multi-view annotations.",
+    "Apply ray-consistent feature quantization, as indicated by the title; the supplied abstract is truncated and does not describe the mechanism."
   ],
-  "impact": "More coherent 3D object grouping could make object-level scene editing easier while reducing reliance on costly multiview annotations. Performance gains are not available in the supplied excerpt.",
+  "impact": "Coherent 3D instance labels could make object-level scene editing and selection more reliable while reducing annotation effort. The supplied excerpt does not include results or performance comparisons.",
   "visual_elements": [
-    "Pipeline diagram: camera views → 2D tracking pseudo-labels → Gaussian features → segmented 3D scene.",
-    "Color-coded Gaussian scene showing distinct object instances.",
-    "Camera-ray schematic illustrating the concept of consistent object grouping across views.",
-    "Conceptual feature diagram showing continuous vectors grouped into discrete codes."
+    "Multi-view images with matching colors for the same object across viewpoints.",
+    "Pipeline diagram: 2D pseudo-labels → Gaussian features → segmented 3D scene.",
+    "Conceptual ray diagram illustrating consistent feature grouping along viewing rays.",
+    "Object-selection illustration showing an individual instance isolated for editing."
   ],
   "hashtags": [
     "#GroupSplat",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.41358v1"
     }
   ],
-  "generated_at": "2026-12-25T12:49:54.024316"
+  "generated_at": "2026-12-26T12:06:34.046057"
 }

@@ -1,17 +1,17 @@
 {
   "key_insight": "GeoPlan turns a geometric foundation model into a trajectory planner by treating future movement as camera-pose prediction. It reuses existing model capabilities rather than adding a separate planning head.",
-  "problem_solved": "How to directly adapt a pretrained geometric model for end-to-end trajectory planning without introducing a dedicated planning head.",
+  "problem_solved": "How to adapt a pretrained geometric model for end-to-end trajectory planning without introducing a dedicated planning head.",
   "method": [
-    "Adapt VGGT-Ω, reusing its cross-frame processing and camera-pose prediction capabilities.",
+    "Adapt the geometric foundation model VGGT-Ω, leveraging its cross-frame processing and camera-pose prediction capabilities.",
     "Introduce learnable prompts that act as placeholders for future image frames.",
-    "Predict the corresponding future camera poses and recover scale to form a planned trajectory."
+    "Predict camera poses for these future placeholders and recover scale to form a planned trajectory."
   ],
-  "impact": "GeoPlan suggests a streamlined way to reuse geometric foundation models for planning, potentially reducing task-specific architectural complexity. The provided abstract excerpt does not report performance results.",
+  "impact": "GeoPlan offers a streamlined way to repurpose geometric pretraining for planning. For practitioners, it suggests that existing spatial prediction capabilities can support trajectory generation with fewer task-specific architectural additions.",
   "visual_elements": [
-    "Pipeline diagram: observed frames + future-frame prompts → VGGT-Ω → predicted poses → planned trajectory.",
-    "Timeline distinguishing observed image frames from learnable future-frame placeholders.",
-    "3D path illustration showing predicted camera poses along a future trajectory.",
-    "Architecture comparison highlighting GeoPlan's reuse of pose prediction instead of a separate planning head."
+    "Pipeline diagram: observed frames + future-frame prompts → VGGT-Ω → predicted poses → scaled trajectory.",
+    "Timeline showing real input frames followed by learnable future-frame placeholders.",
+    "3D path visualization with predicted camera poses marking future waypoints.",
+    "Architecture comparison highlighting a separate planning head versus GeoPlan's reused pose predictor."
   ],
   "hashtags": [
     "#GeoPlan",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.41410v1"
     }
   ],
-  "generated_at": "2026-12-25T12:50:03.735661"
+  "generated_at": "2026-12-26T12:06:46.122420"
 }
