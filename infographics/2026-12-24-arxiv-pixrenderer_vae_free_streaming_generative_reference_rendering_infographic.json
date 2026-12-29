@@ -1,17 +1,17 @@
 {
-  "key_insight": "PixRenderer proposes VAE-free streaming generation to turn rough game-engine or simulator outputs into photorealistic video. Its central idea is to remove the 3D VAE bottleneck that slows rendering and transfers unwanted reference colors into the output.",
-  "problem_solved": "Interactive generative rendering needs low delay and flexible guidance—from detailed depth maps to coarse boxes. Existing 3D VAEs add input-processing and decoding overhead while reducing control over output appearance.",
+  "key_insight": "PixRenderer proposes VAE-free streaming reference rendering: turning rough game-engine or simulator output into photorealistic video without a 3D VAE. It targets lower latency and less unwanted color transfer from the reference.",
+  "problem_solved": "Existing renderers’ 3D VAEs add input-processing overhead, can tint generated video with reference colors, and may take longer to decode a chunk than few-step denoising itself—hindering interactive rendering.",
   "method": [
-    "Use a VAE-free rendering approach rather than the conventional 3D VAE pipeline.",
-    "Generate video in streaming chunks for interactive use.",
-    "Aim to support references with different levels of detail without inheriting unwanted reference colors."
+    "Remove the 3D VAE from the reference-rendering pipeline, as indicated by the paper’s title.",
+    "Generate video in streaming chunks to support low-delay interactive use.",
+    "Target controllability across reference types, from precise depth maps to coarse bounding boxes."
   ],
-  "impact": "The approach targets more responsive, controllable photorealistic rendering for games and simulation. The supplied abstract is truncated, so implementation details and measured performance gains cannot be confirmed.",
+  "impact": "This approach could make photorealistic rendering more responsive for games, simulation, and interactive AI applications. The supplied abstract is truncated, so implementation details and measured performance gains cannot be confirmed.",
   "visual_elements": [
-    "Before-and-after panel: rough simulator output → photorealistic video.",
-    "Pipeline comparison: conventional 3D VAE stages versus a VAE-free streaming renderer.",
-    "Reference spectrum: precise depth map → coarse bounding boxes.",
-    "Chunk timeline highlighting input processing, denoising, and decoding as sources of delay."
+    "Side-by-side pipeline diagram: VAE-based rendering versus VAE-free streaming rendering.",
+    "Reference-to-video storyboard: rough engine output transformed into photorealistic frames.",
+    "Control spectrum showing precise depth maps at one end and coarse bounding boxes at the other.",
+    "Chunk-processing timeline highlighting VAE encoding, denoising, and decoding as latency contributors, without invented timings."
   ],
   "hashtags": [
     "#PixRenderer",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.41443v1"
     }
   ],
-  "generated_at": "2026-12-28T15:06:10.863831"
+  "generated_at": "2026-12-29T14:13:52.590637"
 }
