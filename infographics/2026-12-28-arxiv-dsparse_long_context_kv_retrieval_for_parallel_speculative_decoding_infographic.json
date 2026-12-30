@@ -1,23 +1,24 @@
 {
-  "key_insight": "A small subset of target-model attention heads appears to locate earlier passages relevant to upcoming tokens. This suggests that selective retrieval could give parallel speculative drafters useful long-range context without processing the entire history.",
-  "problem_solved": "Long sequences make storing and attending to historical target hidden states expensive. A fixed local window reduces costs but can miss useful passages from earlier in the sequence.",
+  "key_insight": "A small subset of attention heads appears to identify earlier passages that help predict what comes next. DSparse points toward using these signals to retrieve useful history without making a speculative drafter revisit the entire context.",
+  "problem_solved": "Long-context speculative decoding makes storing and attending to historical target-model hidden states expensive. Local windows reduce that cost but can miss relevant passages from earlier in the sequence.",
   "method": [
-    "Study parallel speculative drafters that use target-model hidden states to propose multiple tokens in one forward pass.",
-    "Identify target attention heads that favor historical positions whose following tokens match upcoming continuations, motivating sparse retrieval of relevant context."
+    "Use a parallel speculative drafter conditioned on target-model hidden states to propose multiple tokens per forward pass.",
+    "Identify target attention heads that favor earlier positions whose following tokens match upcoming continuations.",
+    "Guide selective retrieval of historical context for drafting; the supplied abstract is truncated and does not specify the full retrieval mechanism."
   ],
-  "impact": "Selective long-context retrieval could reduce drafting overhead while preserving access to useful distant passages. The provided abstract is truncated, so implementation details and measured gains cannot be confirmed.",
+  "impact": "Selective retrieval could make long-context drafting more efficient while preserving access to useful distant information. The provided excerpt does not report measured speedups or quality results.",
   "visual_elements": [
-    "Side-by-side comparison of full-history attention, local-window attention, and selective long-range retrieval.",
-    "Sequence timeline connecting an earlier passage to a matching continuation.",
-    "Attention-head heatmap highlighting the small subset focused on relevant historical positions.",
-    "Pipeline diagram showing target hidden states feeding a parallel drafter that proposes multiple tokens."
+    "A long token timeline contrasting full-history attention, a local window, and selectively retrieved distant passages.",
+    "An attention heatmap highlighting heads that identify useful earlier positions.",
+    "A pipeline diagram: target-model signals → historical-context retrieval → parallel token proposals.",
+    "A repeated-passage example linking an earlier phrase to a matching upcoming continuation."
   ],
   "hashtags": [
     "#SpeculativeDecoding",
     "#LongContext",
-    "#KVRetrieval",
-    "#EfficientInference",
-    "#LLMResearch"
+    "#KVCaching",
+    "#EfficientAI",
+    "#LLMInference"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -33,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.45354v1"
     }
   ],
-  "generated_at": "2026-12-29T14:13:28.492971"
+  "generated_at": "2026-12-30T13:24:44.440199"
 }

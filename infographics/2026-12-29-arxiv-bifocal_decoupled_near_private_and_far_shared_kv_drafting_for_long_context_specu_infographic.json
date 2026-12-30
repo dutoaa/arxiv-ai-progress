@@ -1,0 +1,38 @@
+{
+  "key_insight": "BIFOCAL proposes separating a speculative decoder’s context into near-private and far-shared KV information, aiming to retain useful long-range context without a full private history for every drafter. The supplied abstract is truncated, so implementation details and measured gains are unavailable.",
+  "problem_solved": "Long-context speculative decoding faces a memory–context trade-off: sliding-window drafters lose distant evidence, while full-history drafters require KV memory that grows with context length, reducing GPU concurrency or requiring host offloading.",
+  "method": [
+    "Pair a lightweight drafter with parallel verification by the target model.",
+    "Decouple near-private and far-shared KV information, as indicated by the paper’s title.",
+    "Aim to preserve access to distant context while limiting per-drafter memory; the incomplete abstract does not specify the sharing mechanism."
+  ],
+  "impact": "The approach targets faster long-context inference without sacrificing GPU serving capacity to duplicated drafter caches. Its practical benefits require confirmation from the full paper and benchmarks.",
+  "visual_elements": [
+    "Trade-off diagram: sliding-window context loss versus full-history KV memory growth.",
+    "Architecture schematic showing near-private KV regions and a far-shared KV region.",
+    "Draft-and-verify flow illustrating lightweight token proposals and parallel target verification.",
+    "Conceptual GPU memory layout contrasting private full-history caches with shared distant-context storage."
+  ],
+  "hashtags": [
+    "#SpeculativeDecoding",
+    "#LongContext",
+    "#KVCache",
+    "#LLMInference",
+    "#EfficientAI"
+  ],
+  "model": "gpt-6.1-sol",
+  "service_tier": "ultrafast",
+  "generator": "openai",
+  "paper_id": "2026-12-29-arxiv-bifocal_decoupled_near_private_and_far_shared_kv_drafting_for_long_context_specu",
+  "paper_title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+  "paper_category": "Hardware/Infra",
+  "paper_date": "2026-12-29",
+  "paper_authors": "Jikai Wang, Mingliang Zhang, Haolin Chu, Zixv Jiang, Tianyu Liu",
+  "paper_links": [
+    {
+      "title": "PDF",
+      "url": "https://arxiv.org/pdf/2612.47059v1"
+    }
+  ],
+  "generated_at": "2026-12-30T13:24:07.212595"
+}
