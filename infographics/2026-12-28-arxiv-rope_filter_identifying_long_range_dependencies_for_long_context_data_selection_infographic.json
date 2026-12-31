@@ -1,23 +1,22 @@
 {
-  "key_insight": "Longer training sequences do not automatically teach models to use distant information. RoPE-Filter focuses on identifying data with meaningful long-range dependencies for long-context training.",
-  "problem_solved": "Selecting useful long-context pretraining data requires distinguishing genuine dependencies across distant tokens from text that is merely long.",
+  "key_insight": "Longer training sequences do not automatically teach models to use information across long distances. RoPE-Filter focuses on identifying data with genuine long-range dependencies rather than selecting data by length alone.",
+  "problem_solved": "Extending an LLM’s context window requires useful long-context training data, but sequence length alone is an unreliable indicator of whether that data teaches long-range reasoning.",
   "method": [
-    "Introduce Frequency-band Selection Gain (FSG), a distance-resolved measure involving rotary positional embedding (RoPE) frequencies.",
-    "Use frequency-band analysis to identify long-range dependencies and guide long-context data selection.",
-    "The provided abstract is truncated, so the exact filtering procedure and experimental results are unavailable."
+    "Introduce Frequency-band Selection Gain (FSG), a distance-resolved measure examining individual rotary positional embedding (RoPE) frequency bands.",
+    "Use this frequency-based perspective to identify long-range dependencies and guide long-context data selection."
   ],
-  "impact": "For practitioners extending model context windows, this approach points toward prioritizing dependency-rich data rather than sequence length alone. Its measured benefits cannot be assessed from the supplied excerpt.",
+  "impact": "This approach could help practitioners prioritize more useful data for long-context continued pretraining. The supplied abstract is truncated, so experimental gains and implementation details cannot be confirmed.",
   "visual_elements": [
-    "Two equally long documents: one with meaningful links between distant passages, one without.",
-    "A RoPE frequency-band diagram paired with a token-distance axis.",
-    "A conceptual filtering pipeline: candidate documents → FSG analysis → selected training data.",
-    "A context-window illustration highlighting connections between far-apart tokens."
+    "Side-by-side sequences: equally long text with weak versus strong connections between distant passages.",
+    "RoPE frequency-band diagram paired with a token-distance axis.",
+    "Conceptual heatmap showing dependency signals across frequency bands and distances.",
+    "Selection pipeline: candidate documents → RoPE-Filter/FSG → long-context training data."
   ],
   "hashtags": [
     "#LongContext",
-    "#LLM",
-    "#DataSelection",
+    "#LargeLanguageModels",
     "#RoPE",
+    "#DataSelection",
     "#ContinuedPretraining"
   ],
   "model": "gpt-6.1-sol",
@@ -34,5 +33,5 @@
       "url": "https://arxiv.org/pdf/2612.45342v1"
     }
   ],
-  "generated_at": "2026-12-30T13:24:41.875854"
+  "generated_at": "2026-12-31T13:40:23.863960"
 }
