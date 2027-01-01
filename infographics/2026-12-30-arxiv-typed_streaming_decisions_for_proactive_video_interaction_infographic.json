@@ -1,24 +1,24 @@
 {
-  "key_insight": "Proactive video requests can be framed as closed questions with explicit rules for when changing answers should trigger a response. This separates recognizing events from deciding when to report them.",
-  "problem_solved": "Repeatedly polling offline video models re-encodes video at every check for every request. Combined speak-or-wait triggers also prevent requests with different reporting rules from sharing recognition results.",
+  "key_insight": "Separate recognizing what happens in a video from deciding when to notify the user. The provided abstract proposes expressing proactive requests as closed questions with explicit reporting rules over how their answers change.",
+  "problem_solved": "Repeatedly polling an offline video model re-encodes video at every check for every request. Combined recognition-and-notification triggers also prevent requests with different reporting rules from sharing recognition results.",
   "method": [
-    "Represent proactive requests using closed questions whose answers evolve as video streams in.",
-    "Apply explicit reporting rules to those evolving answers, such as notifying the user at every new cup lift.",
-    "Separate event recognition from reporting decisions so recognition results can potentially serve multiple requests."
+    "Represent proactive requests using closed questions about the video, such as whether a cup is being lifted.",
+    "Apply explicit reporting rules to evolving answers to determine when to respond.",
+    "Separate recognition from reporting so requests with different notification rules can potentially reuse the same recognition results."
   ],
-  "impact": "This approach could reduce redundant inference and make streaming video assistants more flexible when serving multiple notification rules. The provided abstract is incomplete, so implementation details and measured benefits are unavailable.",
+  "impact": "This design could reduce redundant video processing and make proactive notification behavior easier to specify. The supplied abstract is incomplete, so implementation details and measured efficiency gains are not available.",
   "visual_elements": [
-    "Split pipeline: video stream → event recognition → separate reporting-rule branches.",
-    "Timeline of cup lifts with answer changes and notification markers.",
-    "Side-by-side comparison of repeated offline polling versus shared recognition.",
-    "One recognized event feeding multiple requests with different notification rules."
+    "A split pipeline: video stream → question answers → reporting rules → notifications.",
+    "A timeline showing cup-lift events, changing answers, and notification markers.",
+    "A shared recognition node feeding multiple requests with different reporting rules.",
+    "A side-by-side schematic contrasting repeated video polling with shared recognition."
   ],
   "hashtags": [
     "#StreamingVideo",
     "#ProactiveAI",
-    "#VideoUnderstanding",
-    "#EfficientInference",
-    "#AIInfrastructure"
+    "#MultimodalAI",
+    "#AIInfrastructure",
+    "#VideoUnderstanding"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.49003v1"
     }
   ],
-  "generated_at": "2026-12-31T13:39:51.993441"
+  "generated_at": "2027-01-01T14:11:10.755933"
 }

@@ -1,23 +1,23 @@
 {
-  "key_insight": "Where an LLM pays attention is only part of the story: what that attention writes into the model, and how closely it aligns with the model’s prediction, can better identify supporting evidence. Among sentences with similarly strong attention writes, prediction-aligned sentences are more likely to contain useful evidence.",
-  "problem_solved": "Compressing long contexts without discarding task-relevant information, which attention weights alone may not reliably identify.",
+  "key_insight": "Where an LLM pays attention is only part of the story: what that attention writes into the model also matters. Among sentences with similarly strong attention writes, those better aligned with the model’s prediction are more likely to contain supporting evidence.",
+  "problem_solved": "Compressing long inputs without losing task-relevant evidence, which attention weights alone may not reliably identify.",
   "method": [
     "Introduce WriteAlign, a training-free context compressor.",
-    "Examine attention writes—the information attention contributes to the model’s residual stream—rather than attention weights alone.",
-    "Use alignment with the model’s own prediction to guide evidence selection; the provided abstract is truncated, so the exact compression procedure is unspecified."
+    "Use attention writes—the contributions attention makes to the model’s residual stream—rather than relying only on attention weights.",
+    "Use alignment with the model’s own prediction to guide evidence selection. The supplied abstract is truncated, so the exact projection and selection procedure is not available."
   ],
-  "impact": "WriteAlign offers a training-free direction for retaining useful evidence while shortening LLM inputs. This could reduce processing costs, but the supplied abstract does not include performance or efficiency results.",
+  "impact": "Prediction-guided compression could help practitioners shorten LLM inputs while retaining useful evidence, without additional training. The supplied excerpt does not provide performance or efficiency results.",
   "visual_elements": [
-    "Pipeline diagram: long context → attention-write analysis → prediction alignment → compressed context.",
-    "Vector illustration contrasting attention-write strength with alignment to the prediction.",
-    "Highlighted document showing supporting sentences retained and less relevant text removed.",
-    "Side-by-side schematic comparing where attention looks with what attention writes."
+    "Pipeline diagram: long context → WriteAlign → compressed context → LLM response.",
+    "Side-by-side illustration: where attention looks versus what attention writes.",
+    "Vector diagram showing attention writes with different degrees of alignment to the model’s prediction.",
+    "Sentence-selection graphic highlighting supporting evidence retained from a longer passage."
   ],
   "hashtags": [
     "#ContextCompression",
-    "#LargeLanguageModels",
-    "#WriteAlign",
+    "#LLMs",
     "#AttentionMechanism",
+    "#TrainingFree",
     "#EfficientAI"
   ],
   "model": "gpt-6.1-sol",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.48986v1"
     }
   ],
-  "generated_at": "2026-12-31T13:39:44.149522"
+  "generated_at": "2027-01-01T14:11:05.364844"
 }

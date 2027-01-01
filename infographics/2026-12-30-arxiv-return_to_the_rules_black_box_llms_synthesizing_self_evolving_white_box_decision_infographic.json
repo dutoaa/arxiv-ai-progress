@@ -1,23 +1,23 @@
 {
-  "key_insight": "An LLM coding agent can create and iteratively refine an inspectable, standalone rule-based game policy offline, then freeze it for real-time play without further LLM calls. The supplied abstract describes this approach but is truncated before reporting evaluation results.",
-  "problem_solved": "Deep reinforcement learning can produce strong but hard-to-audit game players, while manually written rules are easier to inspect but difficult to scale in complexity.",
+  "key_insight": "Use a black-box LLM to create an inspectable, standalone rule-based game player rather than make decisions during gameplay. The agent improves its code offline, then freezes it for real-time play with zero LLM calls.",
+  "problem_solved": "Deep reinforcement learning game players can be difficult to audit or repair, while manually written rules are constrained by human authoring effort and complexity.",
   "method": [
-    "Use a coding agent’s pretrained knowledge to write a standalone rule-based decision policy.",
-    "Test the policy through local practice, inspect gameplay logs, and iteratively revise the code.",
-    "Freeze the resulting policy for real-time execution with zero LLM calls; evaluate through AI-Esport Bench."
+    "Start with a pretrained coding agent that writes a standalone rule-based decision policy.",
+    "Iteratively test and evolve the policy through local practice and gameplay-log inspection.",
+    "Freeze the resulting code for real-time execution without further LLM calls."
   ],
-  "impact": "The approach separates LLM-assisted policy development from runtime decision-making, offering inspectable code without runtime LLM dependence. Its competitive performance and generalizability cannot be assessed from the truncated abstract.",
+  "impact": "This approach could combine automated policy development with inspectable decision logic and eliminate live LLM inference during gameplay. The supplied abstract is truncated, so benchmark results and performance gains cannot be assessed.",
   "visual_elements": [
-    "Iteration loop: LLM coding agent → rule policy → local practice → log inspection → code revision.",
-    "Offline/online split: policy development on one side, frozen real-time execution on the other.",
-    "Three-way comparison: opaque learned policies, manually authored rules, and LLM-generated rules.",
-    "Deployment icons highlighting inspectable code and zero runtime LLM calls."
+    "Workflow diagram: coding LLM → rule policy → local practice → log inspection → revised policy.",
+    "Clear offline/online split: iterative code development versus frozen real-time execution.",
+    "Comparison cards: hard-to-audit learned policies, manually authored rules, and LLM-generated rules.",
+    "Code-and-controller icon labeled “Inspectable policy • Zero live LLM calls.”"
   ],
   "hashtags": [
     "#LLMAgents",
-    "#RuleBasedAI",
     "#GameAI",
-    "#ExplainableAI",
+    "#InterpretableAI",
+    "#ProgramSynthesis",
     "#AIEvaluation"
   ],
   "model": "gpt-6.1-sol",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.49047v1"
     }
   ],
-  "generated_at": "2026-12-31T13:40:02.770255"
+  "generated_at": "2027-01-01T14:11:03.642320"
 }
