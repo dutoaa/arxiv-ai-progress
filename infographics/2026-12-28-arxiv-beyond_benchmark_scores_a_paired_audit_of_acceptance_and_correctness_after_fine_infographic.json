@@ -1,24 +1,24 @@
 {
-  "key_insight": "A better benchmark score can hide worse answer accuracy. On GSM8K, fine-tuning Gemma 2 2B increased evaluator-accepted correct responses by 9.11 percentage points while reducing extracted-answer accuracy by 10.89 points.",
-  "problem_solved": "Benchmark scores can conflate whether an evaluator accepts a response with whether its answer is correct, obscuring regressions after fine-tuning.",
+  "key_insight": "A higher benchmark score can hide worse answers. On GSM8K, fine-tuning Gemma 2 2B increased evaluator-accepted correct responses by 9.11 percentage points while reducing extracted-answer accuracy by 10.89 points.",
+  "problem_solved": "Benchmark scores can conflate evaluator acceptance with answer correctness, obscuring whether fine-tuning actually improves accuracy.",
   "method": [
     "Introduce the Paired Acceptance-Correctness Audit (PACA) to compare responses before and after supervised fine-tuning.",
-    "Pair responses to the same questions and track evaluator acceptance separately from answer correctness.",
-    "Compare changes in joint success—responses both accepted and marked correct—with changes in extracted-answer accuracy."
+    "Pair responses to the same questions and track evaluator acceptance and answer correctness separately.",
+    "Compare joint success—responses both accepted and marked correct—with extracted-answer accuracy."
   ],
-  "impact": "Practitioners should audit acceptance and correctness separately before declaring fine-tuning a success. Paired evaluation can expose accuracy losses that an improved headline score conceals.",
+  "impact": "Practitioners should audit acceptance and correctness separately rather than treating benchmark gains as proof of improved accuracy. Paired evaluation can reveal regressions hidden by aggregate scores.",
   "visual_elements": [
     "Diverging bar chart: joint success +9.11 percentage points versus extracted-answer accuracy −10.89 points.",
-    "Before-and-after diagram showing paired responses to the same question.",
-    "A 2×2 grid separating accepted/rejected responses from correct/incorrect answers.",
-    "Split dashboard with separate gauges for evaluator acceptance and answer correctness."
+    "Before-and-after diagram connecting responses to the same question across fine-tuning.",
+    "Acceptance-by-correctness matrix showing four possible response outcomes.",
+    "Two-channel evaluation diagram separating evaluator acceptance from answer correctness."
   ],
   "hashtags": [
     "#LLMEvaluation",
     "#FineTuning",
-    "#SmallLanguageModels",
     "#Benchmarking",
-    "#AIResearch"
+    "#ModelAuditing",
+    "#SmallLanguageModels"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.45380v1"
     }
   ],
-  "generated_at": "2026-12-31T13:40:21.185607"
+  "generated_at": "2027-01-02T12:48:02.526614"
 }

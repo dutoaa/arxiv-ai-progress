@@ -1,24 +1,24 @@
 {
-  "key_insight": "Correct answers can hide inconsistent state tracking: a model may give the right answer for two update orders yet assign it different probabilities. The paper introduces final-state sufficiency—the requirement that answer probabilities depend only on the final state.",
-  "problem_solved": "Accuracy alone cannot reveal whether multimodal LLMs respond consistently to different update sequences that produce the same final graph state.",
+  "key_insight": "Correct answers alone may hide inconsistent state tracking. This paper introduces final-state sufficiency: update sequences that reach the same final state should produce the same answer distribution.",
+  "problem_solved": "Accuracy can miss differences in how strongly a multimodal LLM favors the correct answer when the same updates appear in different orders, even if both orders lead to the same final graph state.",
   "method": [
-    "Study graph-reasoning tasks where models answer questions after a sequence of state updates.",
-    "Compare answer probabilities across different update orders that reach the same final state.",
-    "Introduce final-state sufficiency as a criterion for state tracking; the supplied abstract is truncated, so further methodological details are unavailable."
+    "Study multimodal LLM state tracking through graph-reasoning tasks involving sequences of updates.",
+    "Compare answer distributions across different update orders that reach the same final state.",
+    "Define final-state sufficiency as requiring answers to depend only on the resulting state; further methodological details are unavailable in the truncated abstract."
   ],
-  "impact": "This perspective encourages practitioners to evaluate probability-level consistency alongside accuracy. It helps distinguish getting an answer right from responding consistently to equivalent final states.",
+  "impact": "For practitioners, this framing highlights why accuracy alone may be insufficient for evaluating reliable state tracking. Comparing answer distributions could expose sensitivity to update order that correct-answer counts overlook.",
   "visual_elements": [
-    "Two different graph-update paths converging on the same final graph.",
-    "Side-by-side answer-probability bars showing identical correct answers but different confidence.",
-    "A conceptual diagram: final state → answer distribution, independent of update order.",
-    "An evaluation checklist contrasting accuracy with final-state sufficiency."
+    "Two differently ordered update paths converging on an identical final graph.",
+    "Side-by-side answer-probability charts showing the same correct answer but different likelihoods.",
+    "A final-state sufficiency diagram: identical final states should yield identical answer distributions.",
+    "An evaluation checklist contrasting answer accuracy with distributional consistency."
   ],
   "hashtags": [
     "#MultimodalLLMs",
     "#StateTracking",
     "#GraphReasoning",
     "#AIEvaluation",
-    "#FinalStateSufficiency"
+    "#LLMReliability"
   ],
   "model": "gpt-6.1-sol",
   "service_tier": "ultrafast",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.51117v1"
     }
   ],
-  "generated_at": "2027-01-01T14:10:43.914530"
+  "generated_at": "2027-01-02T12:47:49.125156"
 }

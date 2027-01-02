@@ -1,23 +1,23 @@
 {
-  "key_insight": "ReSPET denoises low-count whole-body PET by starting diffusion sampling from the acquired image rather than pure Gaussian noise. It scales injected noise using pixel-wise differences between low-count and full-count images.",
-  "problem_solved": "Reducing PET radiation dose or scan time produces noisier images and less reliable quantification. ReSPET targets recovery of full-count-quality images from low-count scans.",
+  "key_insight": "ReSPET starts diffusion-based PET denoising from the low-count scan itself rather than pure Gaussian noise. Its residual-scaled diffusion bridge aims to recover full-count-quality images while using the available scan as the starting point.",
+  "problem_solved": "Reducing PET radiation dose or scan time produces noisier images and less reliable quantitative measurements, creating a need for effective low-count image restoration.",
   "method": [
-    "Use a residual-scaled diffusion bridge to map low-count PET images toward full-count targets.",
-    "Initialize sampling with the low-count image itself, rather than using it only as conditioning.",
-    "Scale injected noise according to the pixel-wise low-count/full-count residual."
+    "Use a residual-scaled diffusion bridge to map low-count whole-body PET images toward full-count targets.",
+    "Initialize sampling with the low-count image instead of pure Gaussian noise.",
+    "Scale injected noise using pixel-wise residuals between low-count and full-count images."
   ],
-  "impact": "For medical-imaging practitioners, ReSPET offers an image-restoration approach that directly incorporates the acquired scan into diffusion sampling. The supplied abstract is truncated, so performance gains and clinical reliability cannot be assessed from it.",
+  "impact": "For AI/ML practitioners, ReSPET illustrates an image-restoration approach that starts from the observed image and uses spatially varying noise scaling. It could support lower-dose or faster PET imaging, though the provided abstract fragment does not report performance results.",
   "visual_elements": [
-    "Side-by-side low-count input, restored output, and full-count reference, labeled as illustrative unless actual results are available.",
-    "Two-path diagram contrasting Gaussian-noise initialization with ReSPET’s low-count-image initialization.",
-    "Residual heatmap illustrating pixel-wise differences and spatially scaled noise.",
-    "Radiation-dose and scan-time icons showing the motivation for low-count PET."
+    "Side-by-side low-count input, restored output, and full-count reference PET scans.",
+    "A diffusion-bridge diagram connecting the low-count scan to the full-count target.",
+    "A pixel-wise residual heatmap illustrating spatially varying noise scaling.",
+    "A comparison of sampling initialized from Gaussian noise versus the low-count image."
   ],
   "hashtags": [
+    "#ReSPET",
     "#PETImaging",
     "#DiffusionModels",
-    "#MedicalImagingAI",
-    "#ImageDenoising",
+    "#MedicalImageDenoising",
     "#LowDoseImaging"
   ],
   "model": "gpt-6.1-sol",
@@ -34,5 +34,5 @@
       "url": "https://arxiv.org/pdf/2612.51173v1"
     }
   ],
-  "generated_at": "2027-01-01T14:10:49.726294"
+  "generated_at": "2027-01-02T12:47:54.085944"
 }

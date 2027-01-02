@@ -22,25 +22,25 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-low_count_whole_body_pet_denoising_with_a_residual_scaled_diffusion_bridge_respe.yaml",
     "infographic": {
-      "key_insight": "ReSPET denoises low-count whole-body PET by starting diffusion sampling from the acquired image rather than pure Gaussian noise. It scales injected noise using pixel-wise differences between low-count and full-count images.",
-      "problem_solved": "Reducing PET radiation dose or scan time produces noisier images and less reliable quantification. ReSPET targets recovery of full-count-quality images from low-count scans.",
+      "key_insight": "ReSPET starts diffusion-based PET denoising from the low-count scan itself rather than pure Gaussian noise. Its residual-scaled diffusion bridge aims to recover full-count-quality images while using the available scan as the starting point.",
+      "problem_solved": "Reducing PET radiation dose or scan time produces noisier images and less reliable quantitative measurements, creating a need for effective low-count image restoration.",
       "method": [
-        "Use a residual-scaled diffusion bridge to map low-count PET images toward full-count targets.",
-        "Initialize sampling with the low-count image itself, rather than using it only as conditioning.",
-        "Scale injected noise according to the pixel-wise low-count/full-count residual."
+        "Use a residual-scaled diffusion bridge to map low-count whole-body PET images toward full-count targets.",
+        "Initialize sampling with the low-count image instead of pure Gaussian noise.",
+        "Scale injected noise using pixel-wise residuals between low-count and full-count images."
       ],
-      "impact": "For medical-imaging practitioners, ReSPET offers an image-restoration approach that directly incorporates the acquired scan into diffusion sampling. The supplied abstract is truncated, so performance gains and clinical reliability cannot be assessed from it.",
+      "impact": "For AI/ML practitioners, ReSPET illustrates an image-restoration approach that starts from the observed image and uses spatially varying noise scaling. It could support lower-dose or faster PET imaging, though the provided abstract fragment does not report performance results.",
       "visual_elements": [
-        "Side-by-side low-count input, restored output, and full-count reference, labeled as illustrative unless actual results are available.",
-        "Two-path diagram contrasting Gaussian-noise initialization with ReSPET’s low-count-image initialization.",
-        "Residual heatmap illustrating pixel-wise differences and spatially scaled noise.",
-        "Radiation-dose and scan-time icons showing the motivation for low-count PET."
+        "Side-by-side low-count input, restored output, and full-count reference PET scans.",
+        "A diffusion-bridge diagram connecting the low-count scan to the full-count target.",
+        "A pixel-wise residual heatmap illustrating spatially varying noise scaling.",
+        "A comparison of sampling initialized from Gaussian noise versus the low-count image."
       ],
       "hashtags": [
+        "#ReSPET",
         "#PETImaging",
         "#DiffusionModels",
-        "#MedicalImagingAI",
-        "#ImageDenoising",
+        "#MedicalImageDenoising",
         "#LowDoseImaging"
       ],
       "model": "gpt-6.1-sol",
@@ -57,7 +57,7 @@
           "url": "https://arxiv.org/pdf/2612.51173v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:49.726294"
+      "generated_at": "2027-01-02T12:47:54.085944"
     }
   },
   {
@@ -83,19 +83,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-personalosworld_benchmarking_persistent_personal_agents_in_real_computer_environ.yaml",
     "infographic": {
-      "key_insight": "PersonalOSWorld evaluates AI agents as persistent personal assistants in real computer environments, rather than as one-off task solvers. It introduces 46 persistent personal worlds seeded with roughly a year of evolving cross-application history.",
-      "problem_solved": "Existing benchmarks typically test history-free GUI tasks or simulate personal life through text and mock APIs, leaving a gap in evaluating assistance grounded in ongoing personal context.",
+      "key_insight": "PersonalOSWorld evaluates AI agents as persistent personal assistants in real computer environments—not just as one-off task solvers. It introduces 46 persistent personal worlds with roughly a year of evolving cross-application history each.",
+      "problem_solved": "Existing benchmarks either evaluate isolated GUI sessions without personal history or simplify personal workflows into text and mock APIs, leaving a gap in evaluating long-term assistance across real applications.",
       "method": [
         "Build an executable benchmark in real computer environments.",
-        "Create 46 persistent personal worlds with roughly a year of evolving history.",
-        "Include cross-application context to evaluate agents beyond isolated, single-session tasks."
+        "Provide 46 persistent personal worlds, each seeded with roughly one year of evolving history.",
+        "Span more than 12 coupled desktop applications to support evaluation of history-aware, cross-application assistance."
       ],
-      "impact": "The benchmark offers practitioners a more realistic setting for evaluating context-aware, persistent personal agents. The provided abstract is truncated and does not report performance results.",
+      "impact": "The benchmark offers practitioners a more realistic setting for evaluating assistants that must use personal history and operate across applications over time. The supplied abstract is truncated and does not include experimental results.",
       "visual_elements": [
-        "Side-by-side comparison: one-off task solver versus persistent personal assistant.",
-        "Year-long timeline showing personal history accumulating across applications.",
-        "Grid of 46 personal worlds representing distinct evaluation environments.",
-        "Connected application icons illustrating shared personal context."
+        "Side-by-side comparison: isolated task-solving agent versus persistent personal assistant.",
+        "Year-long timeline showing evolving personal history across applications.",
+        "Network diagram connecting a personal agent to 12+ desktop applications.",
+        "Benchmark scale graphic highlighting 46 persistent personal worlds."
       ],
       "hashtags": [
         "#PersonalOSWorld",
@@ -118,7 +118,7 @@
           "url": "https://arxiv.org/pdf/2612.51073v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:35.981604"
+      "generated_at": "2027-01-02T12:47:40.399304"
     }
   },
   {
@@ -144,25 +144,25 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-silent_influence_how_minimal_inter_agent_context_shapes_llm_behavior.yaml",
     "infographic": {
-      "key_insight": "Can a tiny amount of context from another agent change an LLM’s behavior? This paper investigates that question through controlled scoring experiments, but the provided abstract is truncated before reporting results.",
-      "problem_solved": "Isolating whether prior inter-agent context influences an LLM’s judgments, independently of changes in the responses being judged.",
+      "key_insight": "The paper investigates whether even minimal context from earlier agent interactions can influence an LLM’s later judgments. The provided abstract is truncated, so the findings and their magnitude cannot be confirmed.",
+      "problem_solved": "Understanding whether an agent’s evaluations reflect the content being judged or are influenced by information from prior interactions with other agents.",
       "method": [
-        "Generate responses using a 7B instruction-tuned model, then hold those responses fixed.",
-        "Evaluate the same responses with four open-weight scorer models ranging from 8B to 32B parameters.",
-        "Use evaluation as a controlled behavioral probe to investigate the influence of minimal inter-agent context."
+        "Use evaluation tasks as a controlled probe of model behavior.",
+        "Hold responses from a 7B instruction-tuned model fixed to isolate changes in evaluator judgments.",
+        "Evaluate those responses using four open-weight scorer models ranging from 8B to 32B parameters while investigating minimal inter-agent context."
       ],
-      "impact": "The study addresses a potential reliability concern for multi-agent workflows: judgments may depend on surrounding interaction context, not just response content. The incomplete abstract does not establish the size or consistency of any effect.",
+      "impact": "This work addresses a potential reliability concern for multi-agent workflows and LLM-based evaluation: prior interaction context may influence judgments independently of response quality. The supplied excerpt does not establish whether or how strongly this occurs.",
       "visual_elements": [
-        "Pipeline diagram: 7B response generator → fixed responses → four scorer models.",
-        "Side-by-side schematic showing identical responses evaluated with and without inter-agent context.",
-        "Model-size scale spanning 8B–32B parameters for the scorer models.",
-        "Magnifying-glass icon highlighting a small context snippet as the variable under investigation."
+        "Pipeline diagram: fixed 7B-model responses → four scorer models → evaluation judgments.",
+        "Side-by-side schematic of evaluation with and without prior inter-agent context.",
+        "Four evaluator icons labeled with the reported 8B–32B parameter range.",
+        "Context-to-judgment arrow illustrating the influence being investigated, labeled as a research question."
       ],
       "hashtags": [
         "#MultiAgentAI",
         "#LLMEvaluation",
         "#ContextEffects",
-        "#AIResearch",
+        "#AIReliability",
         "#OpenWeightModels"
       ],
       "model": "gpt-6.1-sol",
@@ -179,7 +179,7 @@
           "url": "https://arxiv.org/pdf/2612.51184v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:53.299545"
+      "generated_at": "2027-01-02T12:47:57.580947"
     }
   },
   {
@@ -205,19 +205,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-first_faithful_interactive_realistic_simulation_ready_twins.yaml",
     "infographic": {
-      "key_insight": "FIRST turns a single RGB video into a photorealistic indoor digital twin designed for interaction and physics simulation. Its core idea is to preserve visible surfaces while filling in unseen regions consistently with the surrounding scene.",
-      "problem_solved": "Existing reconstruction methods can change captured geometry and appearance, leave objects incomplete, or create physically unstable scenes—limiting their usefulness when objects move or interact.",
+      "key_insight": "FIRST turns a single RGB video into a photorealistic indoor digital twin designed for interaction and physics simulation. Its central idea is to preserve visible surfaces while completing unseen regions consistently with their surroundings.",
+      "problem_solved": "Existing reconstruction methods can distort captured geometry and appearance, leave objects incomplete, or create physically unstable scenes—limiting their usefulness when objects move or are rearranged.",
       "method": [
         "Reconstruct an indoor digital twin from a single RGB video.",
-        "Preserve observed geometry and appearance while completing unseen regions consistently with their surroundings.",
-        "Produce a simulation-ready scene intended to remain faithful during physics interactions and object rearrangement."
+        "Preserve observed geometry and appearance while completing unseen regions in context.",
+        "Produce a simulation-ready scene intended to remain faithful during physical interactions and object rearrangement."
       ],
-      "impact": "FIRST could help practitioners build realistic interactive environments from ordinary video for embodied AI and simulation-based evaluation. The abstract provides no quantitative results, so performance gains cannot be assessed from this excerpt.",
+      "impact": "FIRST could help practitioners build realistic, interactive environments from ordinary video for embodied AI and simulation workflows. The supplied abstract does not include quantitative results.",
       "visual_elements": [
         "Pipeline diagram: RGB video → reconstructed room → interactive digital twin.",
         "Cutaway object illustration distinguishing preserved visible surfaces from completed unseen regions.",
-        "Side-by-side comparison of a captured room and its reconstructed twin.",
-        "Before-and-after interaction panels showing objects rearranged within the simulated scene."
+        "Side-by-side scene comparison highlighting distorted geometry, incomplete objects, and FIRST's intended reconstruction.",
+        "Before-and-after interaction panels showing objects moved or rearranged within the reconstructed room."
       ],
       "hashtags": [
         "#DigitalTwins",
@@ -240,7 +240,7 @@
           "url": "https://arxiv.org/pdf/2612.51199v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:55.085726"
+      "generated_at": "2027-01-02T12:47:59.268293"
     }
   },
   {
@@ -266,26 +266,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-understanding_state_tracking_in_multimodal_llms_a_study_of_final_state_sufficien.yaml",
     "infographic": {
-      "key_insight": "Correct answers can hide inconsistent state tracking: a model may give the right answer for two update orders yet assign it different probabilities. The paper introduces final-state sufficiency—the requirement that answer probabilities depend only on the final state.",
-      "problem_solved": "Accuracy alone cannot reveal whether multimodal LLMs respond consistently to different update sequences that produce the same final graph state.",
+      "key_insight": "Correct answers alone may hide inconsistent state tracking. This paper introduces final-state sufficiency: update sequences that reach the same final state should produce the same answer distribution.",
+      "problem_solved": "Accuracy can miss differences in how strongly a multimodal LLM favors the correct answer when the same updates appear in different orders, even if both orders lead to the same final graph state.",
       "method": [
-        "Study graph-reasoning tasks where models answer questions after a sequence of state updates.",
-        "Compare answer probabilities across different update orders that reach the same final state.",
-        "Introduce final-state sufficiency as a criterion for state tracking; the supplied abstract is truncated, so further methodological details are unavailable."
+        "Study multimodal LLM state tracking through graph-reasoning tasks involving sequences of updates.",
+        "Compare answer distributions across different update orders that reach the same final state.",
+        "Define final-state sufficiency as requiring answers to depend only on the resulting state; further methodological details are unavailable in the truncated abstract."
       ],
-      "impact": "This perspective encourages practitioners to evaluate probability-level consistency alongside accuracy. It helps distinguish getting an answer right from responding consistently to equivalent final states.",
+      "impact": "For practitioners, this framing highlights why accuracy alone may be insufficient for evaluating reliable state tracking. Comparing answer distributions could expose sensitivity to update order that correct-answer counts overlook.",
       "visual_elements": [
-        "Two different graph-update paths converging on the same final graph.",
-        "Side-by-side answer-probability bars showing identical correct answers but different confidence.",
-        "A conceptual diagram: final state → answer distribution, independent of update order.",
-        "An evaluation checklist contrasting accuracy with final-state sufficiency."
+        "Two differently ordered update paths converging on an identical final graph.",
+        "Side-by-side answer-probability charts showing the same correct answer but different likelihoods.",
+        "A final-state sufficiency diagram: identical final states should yield identical answer distributions.",
+        "An evaluation checklist contrasting answer accuracy with distributional consistency."
       ],
       "hashtags": [
         "#MultimodalLLMs",
         "#StateTracking",
         "#GraphReasoning",
         "#AIEvaluation",
-        "#FinalStateSufficiency"
+        "#LLMReliability"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -301,7 +301,7 @@
           "url": "https://arxiv.org/pdf/2612.51117v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:43.914530"
+      "generated_at": "2027-01-02T12:47:49.125156"
     }
   },
   {
@@ -327,25 +327,25 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-lego_sam_segment_any_lego_model_through_chain_of_disassembly.yaml",
     "infographic": {
-      "key_insight": "LEGO SAM segments 3D LEGO models into meaningful parts by combining visual understanding with structural cues. Its key idea is to analyze smaller LEGO atoms rather than whole bricks, then apply a training-free Chain-of-Disassembly process.",
-      "problem_solved": "Individual LEGO bricks do not always align with meaningful object parts, making brick-level segmentation ambiguous. LEGO SAM addresses how to partition an assembled model into semantic components.",
+      "key_insight": "LEGO SAM breaks LEGO models into meaningful 3D parts using a training-free Chain-of-Disassembly approach. It combines visual understanding with structural information, operating on smaller units called atoms rather than treating each brick as indivisible.",
+      "problem_solved": "A LEGO brick does not always correspond neatly to a semantic part. LEGO SAM addresses this ambiguity by formulating segmentation at the atom level.",
       "method": [
-        "Use a generalized LEGO-Atomizer to represent assemblies at the atom level, reducing ambiguity from whole-brick boundaries.",
+        "Use a generalized LEGO-Atomizer to represent LEGO assemblies at the atom level.",
         "Combine visual evidence from a 2D multimodal large language model with structural priors from foundational 3D segmentation models.",
-        "Apply a training-free Chain-of-Disassembly method to segment the atomized assembly into semantic parts."
+        "Apply a training-free Chain-of-Disassembly process to partition the atomized assembly into semantic parts."
       ],
-      "impact": "The framework offers practitioners a training-free approach to semantic segmentation of structured 3D assemblies. It illustrates how 2D visual understanding and 3D structural priors can work together without task-specific training.",
+      "impact": "The approach offers practitioners a way to combine 2D visual reasoning and 3D structural knowledge without task-specific training. The supplied abstract is truncated, so performance results and broader applicability cannot be assessed.",
       "visual_elements": [
-        "A LEGO model shown before and after segmentation, with semantic parts highlighted in different colors.",
-        "A zoomed-in comparison of whole-brick boundaries and the finer atom-level representation.",
-        "A pipeline diagram: LEGO-Atomizer → combined 2D visual and 3D structural cues → Chain-of-Disassembly → semantic parts.",
-        "A step-by-step disassembly illustration showing parts separated from the original model."
+        "Before-and-after rendering: an assembled LEGO model beside its color-coded semantic parts.",
+        "Zoom-in diagram contrasting whole-brick boundaries with atom-level segmentation.",
+        "Pipeline showing LEGO-Atomizer → visual and structural evidence → Chain-of-Disassembly → semantic parts.",
+        "Exploded-view sequence illustrating the disassembly concept."
       ],
       "hashtags": [
         "#LEGOSAM",
         "#3DSegmentation",
         "#MultimodalAI",
-        "#TrainingFreeAI",
+        "#TrainingFree",
         "#ComputerVision"
       ],
       "model": "gpt-6.1-sol",
@@ -362,7 +362,7 @@
           "url": "https://arxiv.org/pdf/2612.51139v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:45.726424"
+      "generated_at": "2027-01-02T12:47:50.691369"
     }
   },
   {
@@ -388,19 +388,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-sign_symmetric_perturbation_credit_for_rlvr_reward_free_neutrality_and_conflict.yaml",
     "infographic": {
-      "key_insight": "The paper proposes sign-symmetric perturbation credit to distinguish reasoning tied to a problem’s premises from generic boilerplate. It aims to support reasoning under conflicting premises without directly grading chain-of-thought.",
-      "problem_solved": "Outcome-only reinforcement learning with verifiable rewards (RLVR) can assign credit too uniformly when premises change, obscuring which reasoning steps matter and causing excessive entropy growth on negative samples.",
+      "key_insight": "The paper proposes sign-symmetric perturbation credit to distinguish reasoning tied to a prompt’s premises from generic boilerplate. It links this symmetry to reward-free neutrality without requiring chain-of-thought grading.",
+      "problem_solved": "Uniform credit in reinforcement learning with verifiable rewards (RLVR) can treat premise-sensitive reasoning and boilerplate alike, while causing excessive entropy growth on negative samples. Grading intermediate reasoning also risks encouraging obfuscation.",
       "method": [
-        "Use premise perturbations to distinguish prompt-dependent reasoning from boilerplate.",
-        "Introduce sign-symmetric credit assignment targeting reward-free neutrality without chain-of-thought grading.",
-        "Develop a Zero-Reward-Free-Bias Theorem linking sign symmetry to neutrality under outcome-independent rewards."
+        "Use premise perturbations to examine which reasoning steps depend on the prompt.",
+        "Introduce sign-symmetric perturbation credit, targeting neutrality under outcome-independent rewards.",
+        "Avoid chain-of-thought grading; the abstract announces a theorem connecting sign symmetry to neutrality, but its statement is truncated."
       ],
-      "impact": "The approach could make outcome-supervised reasoning training more targeted while avoiding incentives to obscure reasoning under direct chain-of-thought grading. The supplied abstract is truncated, so the full theorem, implementation details, and empirical benefits cannot be assessed.",
+      "impact": "The approach could help practitioners assign more meaningful reasoning credit while avoiding intermediate-reasoning graders. The supplied abstract is incomplete, so the full theoretical conditions, implementation details, and empirical benefits cannot be assessed.",
       "visual_elements": [
-        "Paired prompts with one premise changed, highlighting affected reasoning steps.",
-        "Side-by-side credit maps contrasting uniform credit with perturbation-sensitive credit.",
-        "A balanced scale illustrating sign symmetry and reward-free neutrality.",
-        "A training-flow diagram showing verifiable outcome rewards without a chain-of-thought grader."
+        "Original versus perturbed prompts, with premise-sensitive steps highlighted.",
+        "Balance-scale illustration representing sign symmetry and neutral credit.",
+        "Side-by-side credit maps contrasting uniform credit with the proposed perturbation-based credit.",
+        "Pipeline diagram showing verifiable outcome rewards without a chain-of-thought grader."
       ],
       "hashtags": [
         "#RLVR",
@@ -423,7 +423,7 @@
           "url": "https://arxiv.org/pdf/2612.51113v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:40.500601"
+      "generated_at": "2027-01-02T12:47:44.945754"
     }
   },
   {
@@ -449,26 +449,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-fighting_goodhart_s_law_measuring_generalization_surprise_in_ai.yaml",
     "infographic": {
-      "key_insight": "The paper introduces “generalization surprise”: a measure of how unexpected an AI system’s performance on a new problem would be, given its reported evaluation results. It shifts attention from benchmark scores alone to how reliably those scores shape expectations.",
-      "problem_solved": "Reported evaluations may leave users, researchers, and policymakers with misleading expectations about AI performance on unfamiliar problems.",
+      "key_insight": "The paper introduces “generalization surprise”: a metric estimating how unexpected an AI system’s performance on a new problem would be, given its reported evaluation results. It shifts attention from benchmark scores alone to how well those scores support realistic expectations.",
+      "problem_solved": "Standard AI evaluations can leave users, researchers, and policymakers with misleading expectations about performance on unfamiliar problems.",
       "method": [
         "Model human expectations of AI performance based on reported evaluation results.",
-        "Introduce a metric that approximates surprise when performance on a new problem differs from those expectations.",
-        "Evaluate five families of AI systems using a new suite of 81 diverse benchmarks; the provided abstract is truncated and does not report findings."
+        "Use generalization surprise to estimate the mismatch between expected and observed performance on new problems.",
+        "Evaluate five families of AI systems using a suite of 81 diverse benchmarks; the supplied abstract is truncated and does not report findings."
       ],
-      "impact": "For AI/ML practitioners, this approach could help assess whether evaluation reports support realistic expectations about performance beyond familiar benchmarks.",
+      "impact": "This approach could help practitioners assess whether benchmark results translate into dependable expectations beyond tested tasks. It encourages evaluation that measures unexpected behavior, not just high scores.",
       "visual_elements": [
         "Expected-versus-observed performance chart, with the gap labeled “generalization surprise.”",
-        "Flow diagram: reported evaluations → modeled expectations → new-problem performance → surprise metric.",
-        "Grid representing 81 diverse benchmarks, grouped by task type where information is available.",
-        "Five AI-system family icons feeding into a shared evaluation dashboard."
+        "Flow diagram: reported evaluations → human expectations → new-problem performance → surprise metric.",
+        "Heatmap illustrating surprise across five AI system families and 81 benchmarks, populated only with verified results.",
+        "Benchmark trophy beside an unfamiliar-task icon to contrast measured success with generalization."
       ],
       "hashtags": [
         "#AIEvaluation",
         "#Generalization",
         "#GoodhartsLaw",
         "#Benchmarking",
-        "#ResponsibleAI"
+        "#TrustworthyAI"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -484,7 +484,7 @@
           "url": "https://arxiv.org/pdf/2612.51058v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:34.344441"
+      "generated_at": "2027-01-02T12:47:38.612127"
     }
   },
   {
@@ -510,26 +510,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-modeling_longitudinal_patient_states_with_an_ehr_world_model.yaml",
     "infographic": {
-      "key_insight": "EHR-State is a medical world model with more than 1 billion parameters that learns reusable representations of patient states from longitudinal electronic health records. It aims to capture how a patient's condition evolves over time.",
-      "problem_solved": "Patient records contain long, irregularly timed sequences of diverse clinical measurements and events, making it difficult to model changing health states consistently.",
+      "key_insight": "EHR-State is a medical world model with more than 1 billion parameters that learns reusable representations of patient states from longitudinal electronic health records. It aims to capture how a patient's health evolves over time.",
+      "problem_solved": "Patient histories contain long, irregularly timed sequences of clinical events and diverse measurements, making it difficult to build coherent representations of changing health states.",
       "method": [
-        "Learn patient-state representations from longitudinal clinical event sequences.",
-        "Use a world model with more than 1 billion parameters to represent evolving patient states.",
-        "Target transferable representations; the truncated abstract does not specify training objectives or evaluation results."
+        "Use longitudinal clinical event sequences as the foundation for patient-state modeling.",
+        "Train a world model with more than 1 billion parameters to learn transferable patient-state representations.",
+        "Model evolving patient states to support anticipation of future clinical outcomes; detailed architecture and evaluation are unavailable in the truncated abstract."
       ],
-      "impact": "For AI/ML practitioners, this approach points toward reusable patient representations for clinical modeling rather than isolated snapshots. The supplied abstract does not establish predictive gains or clinical effectiveness.",
+      "impact": "For AI/ML practitioners, EHR-State presents an approach to learning reusable representations from complex clinical histories. The provided abstract does not establish predictive performance or clinical readiness.",
       "visual_elements": [
-        "Patient timeline with unevenly spaced visits, measurements, and clinical events.",
-        "Flow diagram: longitudinal EHR events → EHR-State (>1B parameters) → patient-state representations.",
-        "Connected patient-state snapshots illustrating change over time.",
-        "Clinical data icons highlighting heterogeneous record contents."
+        "An irregular patient timeline with visits, laboratory measurements, and clinical events.",
+        "A pipeline diagram: longitudinal EHR events → EHR-State (>1B parameters) → patient-state representations.",
+        "A sequence of patient-state snapshots illustrating changes over time.",
+        "A branching future-outcomes diagram, labeled as the modeling goal rather than a validated result."
       ],
       "hashtags": [
         "#MedicalAI",
         "#WorldModels",
         "#ElectronicHealthRecords",
-        "#RepresentationLearning",
-        "#LongitudinalModeling"
+        "#PatientStateModeling",
+        "#RepresentationLearning"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -545,7 +545,7 @@
           "url": "https://arxiv.org/pdf/2612.51114v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:42.158862"
+      "generated_at": "2027-01-02T12:47:47.018500"
     }
   },
   {
@@ -571,19 +571,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-high_dimensional_bayesian_inversion_with_black_box_simulators.yaml",
     "infographic": {
-      "key_insight": "The paper targets high-dimensional Bayesian inference with black-box simulators that cannot practically supply derivatives. The provided abstract is truncated, so the proposed breakthrough and results cannot be confirmed.",
-      "problem_solved": "Accurate hydrology and subsurface simulators often lack accessible derivatives, limiting their use with gradient-dependent inference techniques such as Hamiltonian Monte Carlo and many variational inference methods.",
+      "key_insight": "The paper targets high-dimensional Bayesian inference with accurate black-box simulators that lack practical derivative access. The supplied abstract is truncated before the proposed breakthrough is described.",
+      "problem_solved": "Hydrology and subsurface simulators can model complex processes accurately, but unavailable derivatives limit their compatibility with gradient-based inference methods such as Hamiltonian Monte Carlo and variational inference.",
       "method": [
-        "Uses black-box simulation models in a Bayesian inversion setting to infer unknown subsurface parameters.",
-        "Addresses the barrier posed by unavailable simulator derivatives in high-dimensional inference.",
-        "The specific algorithm and validation details are unavailable in the provided abstract."
+        "Use black-box simulation models in Bayesian inversion to infer unknown subsurface parameters from observations.",
+        "Address the derivative-access barrier to applying advanced Bayesian inference in high-dimensional settings.",
+        "The specific algorithm and implementation are not available in the supplied abstract."
       ],
-      "impact": "The research addresses a key obstacle to combining realistic scientific simulators with modern uncertainty-aware inference. Its practical benefits and performance remain unverified from the supplied excerpt.",
+      "impact": "This research addresses an important obstacle to uncertainty-aware inference with scientific simulators. Its practical benefits and performance cannot be assessed from the incomplete abstract.",
       "visual_elements": [
-        "Workflow: unknown subsurface parameters → black-box simulator → predicted observations.",
-        "Bayesian inversion diagram: measured data + prior knowledge → posterior uncertainty.",
-        "Blocked gradient arrow illustrating why standard gradient-dependent methods are difficult to apply.",
-        "Subsurface cross-section showing uncertain properties with a color-coded uncertainty overlay."
+        "Workflow diagram: subsurface parameters → black-box simulator → predicted observations, compared with measured data.",
+        "Barrier graphic: a missing-gradient symbol between the simulator and gradient-based inference methods.",
+        "Conceptual subsurface map showing many unknown spatial parameters.",
+        "Conceptual prior-to-posterior distributions illustrating Bayesian uncertainty reduction, clearly labeled as illustrative rather than reported results."
       ],
       "hashtags": [
         "#BayesianInference",
@@ -606,7 +606,7 @@
           "url": "https://arxiv.org/pdf/2612.51164v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:47.786888"
+      "generated_at": "2027-01-02T12:47:52.504682"
     }
   },
   {
@@ -632,26 +632,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-clio_long_video_generation_with_memory_caching.yaml",
     "infographic": {
-      "key_insight": "Clio explores memory caching for long video generation, aiming to help models reuse earlier visual information without repeatedly attending to the entire video history.",
-      "problem_solved": "Generating long videos requires consistent appearance, smooth motion, and coherent content across scenes. Full-history attention is prohibitively expensive, while existing neural memories can struggle to retain and retrieve relevant details.",
+      "key_insight": "Clio explores memory caching for long video generation, aiming to reuse earlier visual information without repeatedly attending to the entire video history. The supplied abstract does not describe the cache design or report results.",
+      "problem_solved": "Generating long videos requires consistent visuals, coherent motion, and stable scene semantics, but full-history attention is prohibitively expensive and existing neural memories can struggle to retain relevant past information.",
       "method": [
-        "Investigates memory caching for long video generation, as indicated by the paper’s title.",
-        "Targets more effective retention and reuse of information from earlier video segments.",
-        "The supplied abstract does not specify the cache architecture, retrieval mechanism, or experimental results."
+        "Uses Diffusion Transformers as the generative backbone.",
+        "Explores memory caching to retain and reuse information from earlier video segments, as indicated by the title.",
+        "Targets the cost of full-history attention; specific caching and retrieval mechanisms are not provided in the supplied abstract."
       ],
-      "impact": "Efficient reuse of past information could make longer, more consistent AI-generated videos more practical. Performance and efficiency gains cannot be verified from the supplied abstract.",
+      "impact": "More effective memory reuse could help practitioners generate longer, more consistent videos with manageable computation. Efficiency gains and quality improvements cannot be verified from the supplied abstract.",
       "visual_elements": [
-        "Video timeline with recurring characters and objects highlighted across scenes.",
-        "Conceptual diagram showing earlier video segments feeding a memory cache used during later generation.",
+        "Video timeline with recurring characters and objects to illustrate long-range consistency.",
+        "Conceptual diagram connecting earlier video segments, a memory cache, and the current generation step.",
         "Side-by-side schematic of full-history attention versus selective memory reuse, without numerical performance claims.",
         "Three icons representing visual fidelity, temporal coherence, and semantic consistency."
       ],
       "hashtags": [
+        "#Clio",
         "#VideoGeneration",
-        "#MemoryCaching",
         "#DiffusionTransformers",
-        "#GenerativeAI",
-        "#LongVideoGeneration"
+        "#MemoryCaching",
+        "#GenerativeAI"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -667,7 +667,7 @@
           "url": "https://arxiv.org/pdf/2612.51179v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:51.671361"
+      "generated_at": "2027-01-02T12:47:55.645741"
     }
   },
   {
@@ -693,25 +693,25 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-31-arxiv-generalization_under_imperfect_geometry_an_empirical_study_of_llm_based_robot_co.yaml",
     "infographic": {
-      "key_insight": "Robot coding agents can be vulnerable when grasp locations depend on imperfect depth measurements and camera calibration. This paper investigates that robustness gap, but the supplied abstract is incomplete and does not report findings.",
-      "problem_solved": "Evaluating how reliably GPT-based robot-use agents operate when visual inputs and geometric estimates are degraded, rather than assuming accurate sensing.",
+      "key_insight": "Robot coding agents can be vulnerable when depth measurements or camera calibration produce inaccurate grasp locations. This paper investigates that robustness gap, but the provided abstract is incomplete and does not report findings.",
+      "problem_solved": "Evaluating whether GPT-based robot-use agents remain reliable under imperfect geometric information, rather than only under favorable manipulation-benchmark conditions.",
       "method": [
-        "Empirically study GPT-based agents that generate code for robot manipulation.",
-        "Examine robustness to imperfect geometry associated with depth sensing, camera calibration, and degraded visual inputs.",
-        "Specific experimental conditions, metrics, and results are unavailable in the supplied abstract."
+        "Empirically investigate the robustness of GPT-based robot coding agents to imperfect geometry.",
+        "Focus on reliance on grasp points derived from depth measurements and camera calibration.",
+        "Specific experiments, evaluation metrics, and results are not available in the provided excerpt."
       ],
-      "impact": "The study addresses whether strong manipulation benchmark performance translates to reliable operation with real-world sensing errors. For practitioners, it highlights the importance of evaluating agents beyond ideal perception conditions.",
+      "impact": "The study addresses a deployment concern: strong benchmark performance may not translate into reliable manipulation with noisy sensors. Practitioners should consider geometric uncertainty when evaluating robot coding agents.",
       "visual_elements": [
-        "Pipeline diagram: camera and depth input → estimated grasp point → generated robot code → manipulation.",
-        "Side-by-side illustration of an accurate grasp estimate and one displaced by sensing error.",
-        "Contrast diagram: human visual reach adjustment versus geometry-dependent robot grasping.",
-        "Evaluation schematic showing depth noise, calibration error, and degraded imagery as robustness stressors."
+        "Pipeline diagram: camera and depth inputs → estimated grasp point → generated robot code → manipulation.",
+        "Side-by-side illustration of accurate versus misaligned grasp locations.",
+        "Contrast diagram showing human visual adjustment versus reliance on a precomputed grasp point.",
+        "Icons highlighting depth noise, camera miscalibration, and degraded visual inputs."
       ],
       "hashtags": [
         "#RobotLearning",
         "#LLMAgents",
-        "#RoboticManipulation",
         "#RobustnessEvaluation",
+        "#RoboticManipulation",
         "#EmbodiedAI"
       ],
       "model": "gpt-6.1-sol",
@@ -728,7 +728,7 @@
           "url": "https://arxiv.org/pdf/2612.51095v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:38.046563"
+      "generated_at": "2027-01-02T12:47:42.395917"
     }
   },
   {
@@ -754,19 +754,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-30-arxiv-a_unified_3d_generation_model_for_the_agent_era.yaml",
     "infographic": {
-      "key_insight": "TRELLIS.3 proposes one unified model for diverse 3D generation operations, rather than separate models for each workflow stage. This lets agents compose creation and modification steps without tying model training to a fixed workflow.",
-      "problem_solved": "Existing 3D generative systems typically use specialized models for predefined stages, making flexible, closed-loop workflows involving generation, inspection, and modification harder to build.",
+      "key_insight": "TRELLIS.3 unifies diverse 3D creation operations within one generative foundation model. By separating model training from workflow design, it aims to support flexible, agent-driven creation rather than fixed pipelines.",
+      "problem_solved": "Existing 3D systems typically use specialized models for individual workflow stages, making it harder to flexibly combine generation, inspection, and modification.",
       "method": [
-        "Introduce TRELLIS.3 as a unified 3D generative foundation model.",
-        "Frame diverse 3D operations as conditional geometry generation.",
-        "Decouple model training from workflow design so operations can be composed flexibly. The provided abstract is truncated, so further implementation details are unavailable."
+        "Formulate diverse 3D operations as conditional geometry generation.",
+        "Use a unified foundation model instead of separate models specialized for individual stages.",
+        "Decouple model training from workflow design so operations can be composed into closed-loop creation workflows."
       ],
-      "impact": "For AI/ML practitioners, this approach could reduce reliance on stage-specific models and support more adaptable agent-driven 3D creation pipelines. The provided excerpt does not report quantitative results.",
+      "impact": "For AI/ML practitioners, this approach could reduce the complexity of coordinating stage-specific 3D models and make agent-driven workflows easier to adapt. The supplied abstract is incomplete and provides no quantitative evaluation results.",
       "visual_elements": [
-        "Side-by-side comparison: multiple specialized models versus one unified TRELLIS.3 model.",
-        "Closed-loop diagram connecting generation, inspection, and modification.",
-        "Hub-and-spoke graphic showing conditional geometry generation supporting diverse 3D operations.",
-        "Workflow graphic showing one shared model powering different sequences of creation steps."
+        "Before-and-after diagram: a fixed pipeline of specialized models versus a shared TRELLIS.3 model.",
+        "Circular workflow: generate → inspect → modify → repeat.",
+        "Hub-and-spoke graphic connecting TRELLIS.3 to multiple 3D operations.",
+        "Two-layer schematic separating model training from configurable agent workflows."
       ],
       "hashtags": [
         "#TRELLIS3",
@@ -789,7 +789,7 @@
           "url": "https://arxiv.org/pdf/2612.49085v1"
         }
       ],
-      "generated_at": "2026-12-31T13:40:08.371525"
+      "generated_at": "2027-01-02T12:48:05.642380"
     }
   },
   {
@@ -815,19 +815,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-30-arxiv-recalibrated_routing_for_llm_judges_optimizing_classification_metrics_on_a_budge.yaml",
     "infographic": {
-      "key_insight": "LLM-judge routing should target the metrics practitioners actually use—not just average proxy quality. ReCal-Route aims to align budget-aware routing with classification metrics such as precision, recall, and F1.",
-      "problem_solved": "Existing routers can optimize proxy quality without improving deployment metrics, making it difficult to combine complementary LLM judges effectively under cost constraints.",
+      "key_insight": "ReCal-Route is a budget-aware framework for routing among LLM judges, targeting the gap between proxy quality objectives and practical classification metrics such as precision, recall, and F1.",
+      "problem_solved": "Existing routers often optimize average proxy quality, which may not translate into better classification performance under a fixed evaluation budget.",
       "method": [
-        "Introduce ReCal-Route, a budget-aware framework for routing among LLM judges.",
-        "Leverage models with different comparative strengths while accounting for evaluation cost.",
-        "Focus on alignment with classification metrics; the provided abstract is truncated, so specific optimization procedures and results are unavailable."
+        "Route evaluation tasks among LLM judges with different comparative strengths.",
+        "Account for budget constraints when selecting judges.",
+        "Aim to align routing with deployment classification metrics. The supplied abstract is truncated, so the specific recalibration procedure and results are unavailable."
       ],
-      "impact": "The framework targets more metric-aligned use of limited evaluation budgets. For practitioners, the intended benefit is choosing judge-routing strategies based on deployment goals rather than potentially misleading proxy scores.",
+      "impact": "The framework could help practitioners make LLM-based evaluation more cost-effective while prioritizing metrics relevant to their applications. Performance improvements cannot be assessed from the provided excerpt.",
       "visual_elements": [
-        "Routing diagram: evaluation inputs → budget-aware router → complementary LLM judges.",
+        "Routing diagram: evaluation tasks flow through ReCal-Route to different LLM judges.",
         "Objective comparison: average proxy quality versus precision, recall, and F1.",
-        "Conceptual cost–performance chart illustrating the desired trade-off, without invented results.",
-        "Dashboard icons for budget, precision, recall, and F1."
+        "Budget gauge beside a classification-metrics dashboard to illustrate the optimization goal.",
+        "Judge cards showing complementary strengths and evaluation costs."
       ],
       "hashtags": [
         "#LLMAsAJudge",
@@ -850,7 +850,7 @@
           "url": "https://arxiv.org/pdf/2612.49041v1"
         }
       ],
-      "generated_at": "2027-01-01T14:10:58.999471"
+      "generated_at": "2027-01-02T12:48:07.281182"
     }
   },
   {
@@ -876,26 +876,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-30-arxiv-judge_the_image_not_the_words_label_free_self_distillation_against_text_bias_in.yaml",
     "infographic": {
-      "key_insight": "Vision-language image-quality judges can score the words rather than the image. Across five open judges, a single negative description lowered the same image’s score by 1.3–2.0 points on a 1–5 scale.",
-      "problem_solved": "Image-quality judgments are vulnerable to irrelevant or misleading text in prompts, captions, and even text printed inside images, undermining agreement with human assessments.",
+      "key_insight": "Vision-language models judging image quality can be swayed more by accompanying words than by the image itself. Across five open judges, one negative description lowered the same image’s score by 1.3–2.0 points on a 1–5 scale.",
+      "problem_solved": "Image-quality judgments become unreliable when prompts, captions, or text embedded in an image bias the score away from visual evidence.",
       "method": [
-        "Evaluate five open image-quality judges under text perturbations while keeping the underlying image unchanged.",
-        "Test negative descriptions, captions embedded in images, and human-written quality descriptions borrowed from other images.",
-        "Propose label-free self-distillation to counter text bias, as indicated by the title; the supplied abstract does not detail its implementation or results."
+        "Evaluate five open image-quality judges using unchanged images paired with negative descriptions.",
+        "Test text embedded in images and human-written quality descriptions borrowed from other images to measure score shifts and agreement with human opinion.",
+        "The title proposes label-free self-distillation to reduce text bias; the supplied abstract does not detail its implementation or results."
       ],
-      "impact": "Practitioners should test whether image-quality evaluators follow visual evidence or accompanying language. The reported score shifts show that misleading text can substantially distort automated quality assessments.",
+      "impact": "Practitioners should test whether VLM quality scores reflect visual quality or textual cues. Mismatched descriptions reduced agreement with human opinion by 0.25–0.47 on the reported SR metric, highlighting a reliability risk for automated evaluation.",
       "visual_elements": [
-        "Same image, different captions: paired scorecards showing a 1.3–2.0-point drop with negative text.",
-        "Three text-entry icons: prompt bubble, external caption, and text embedded inside an image.",
-        "Agreement chart highlighting the reported 0.25–0.47 SR decrease when descriptions come from other images.",
-        "Conceptual diagram contrasting text-driven scoring with the goal of image-grounded scoring."
+        "Side-by-side copies of the same image with neutral versus negative text and contrasting score badges.",
+        "A 1–5 score chart highlighting the reported 1.3–2.0-point decrease.",
+        "Three text-entry icons: prompt, external caption, and text printed inside an image.",
+        "A human–AI agreement chart showing the reported 0.25–0.47 SR decline with mismatched descriptions."
       ],
       "hashtags": [
         "#VisionLanguageModels",
         "#ImageQualityAssessment",
         "#TextBias",
         "#SelfDistillation",
-        "#RobustAI"
+        "#AIEvaluation"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -911,7 +911,7 @@
           "url": "https://arxiv.org/pdf/2612.49023v1"
         }
       ],
-      "generated_at": "2027-01-01T14:11:01.680659"
+      "generated_at": "2027-01-02T12:48:11.457994"
     }
   },
   {
@@ -1791,26 +1791,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-29-arxiv-echocua_accelerating_computer_use_agents_with_lossless_speculation_on_tokens_and.yaml",
     "infographic": {
-      "key_insight": "EchoCUA targets two sources of wasted time in computer-use agents: repetitive text generation and waiting for screens to update. It combines response reuse with speculative early inference to accelerate execution while aiming to preserve outputs.",
-      "problem_solved": "Computer-use agents alternate between multimodal model calls and graphical interface updates. Repetitive decoding and fixed post-action delays slow execution and leave GPU capacity unused.",
+      "key_insight": "EchoCUA targets two sources of wasted time in computer-use agents: repetitive text generation and waiting for screens to update. It reuses earlier responses and starts speculative inference during post-action waits, aiming to accelerate operation without changing outputs.",
+      "problem_solved": "Computer-use agents repeatedly alternate between multimodal model calls and fixed interface-update delays, increasing latency and leaving GPUs underutilized.",
       "method": [
         "Reuse earlier responses to accelerate decoding of repetitive outputs.",
         "Repurpose post-action waiting periods for speculative early inference.",
-        "Combine token- and screenshot-level speculation in a system presented as lossless; the supplied abstract does not include verification details or results."
+        "Combine token- and screenshot-level speculation in a system described as lossless; the supplied abstract is incomplete and does not detail verification."
       ],
-      "impact": "EchoCUA offers a way to reduce agent latency and improve GPU utilization without trading away output fidelity. The supplied abstract is incomplete, so measured speedups and evaluation outcomes are unavailable.",
+      "impact": "The approach could make GUI automation more responsive while using GPU resources more efficiently. The supplied excerpt does not include measured speedups or evaluation results.",
       "visual_elements": [
-        "Side-by-side timelines comparing a conventional act–wait–infer loop with EchoCUA’s overlapping wait and inference.",
+        "Before-and-after timeline contrasting sequential inference and waiting with overlapped speculative inference.",
         "Token-stream diagram showing earlier response segments reused during decoding.",
-        "Screenshot sequence illustrating speculative inference while the interface updates.",
-        "GPU activity bars highlighting idle periods versus productive speculative work."
+        "GUI action-to-screenshot loop highlighting speculative inference during screen updates.",
+        "GPU activity illustration contrasting idle waiting with productive speculative work."
       ],
       "hashtags": [
         "#EchoCUA",
         "#ComputerUseAgents",
         "#SpeculativeInference",
-        "#EfficientAI",
-        "#AIInfrastructure"
+        "#LLMInference",
+        "#AISystems"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -1826,7 +1826,7 @@
           "url": "https://arxiv.org/pdf/2612.47105v1"
         }
       ],
-      "generated_at": "2026-12-31T13:40:25.672671"
+      "generated_at": "2027-01-02T12:48:13.313806"
     }
   },
   {
@@ -1852,19 +1852,19 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-29-arxiv-bifocal_decoupled_near_private_and_far_shared_kv_drafting_for_long_context_specu.yaml",
     "infographic": {
-      "key_insight": "BIFOCAL proposes separating a speculative decoder’s context into near-private and far-shared KV information, aiming to retain useful long-range context without a full private history for every drafter. The supplied abstract is truncated, so implementation details and measured gains are unavailable.",
-      "problem_solved": "Long-context speculative decoding faces a memory–context trade-off: sliding-window drafters lose distant evidence, while full-history drafters require KV memory that grows with context length, reducing GPU concurrency or requiring host offloading.",
+      "key_insight": "BIFOCAL proposes separating a drafter’s nearby context into private storage and distant context into shared storage, aiming to preserve long-range information without duplicating full-history KV caches. The supplied abstract is truncated, so implementation details and measured benefits cannot be confirmed.",
+      "problem_solved": "Long-context speculative decoding faces a memory–context trade-off: sliding-window drafters lose distant evidence, while full-history drafters require KV cache memory that grows with context length, limiting concurrent GPU requests or requiring host offloading.",
       "method": [
-        "Pair a lightweight drafter with parallel verification by the target model.",
-        "Decouple near-private and far-shared KV information, as indicated by the paper’s title.",
-        "Aim to preserve access to distant context while limiting per-drafter memory; the incomplete abstract does not specify the sharing mechanism."
+        "Pair a lightweight drafter with parallel verification by a target model.",
+        "Decouple near-private and far-shared KV context, as indicated by the paper’s title.",
+        "Aim to retain useful distant context while reducing the drafter’s private cache footprint; exact mechanisms are unavailable in the provided excerpt."
       ],
-      "impact": "The approach targets faster long-context inference without sacrificing GPU serving capacity to duplicated drafter caches. Its practical benefits require confirmation from the full paper and benchmarks.",
+      "impact": "The approach could make long-context speculative decoding more memory-efficient while maintaining useful draft acceptance. Practitioners should consult the full paper for speedups, concurrency gains, and implementation requirements.",
       "visual_elements": [
-        "Trade-off diagram: sliding-window context loss versus full-history KV memory growth.",
-        "Architecture schematic showing near-private KV regions and a far-shared KV region.",
-        "Draft-and-verify flow illustrating lightweight token proposals and parallel target verification.",
-        "Conceptual GPU memory layout contrasting private full-history caches with shared distant-context storage."
+        "Split-context diagram: recent tokens in a private KV region and distant tokens in a shared KV region.",
+        "Trade-off graphic comparing sliding-window, full-history, and BIFOCAL drafting conceptually.",
+        "Pipeline diagram showing draft generation followed by parallel target verification.",
+        "GPU memory illustration showing how duplicated KV caches constrain concurrent requests."
       ],
       "hashtags": [
         "#SpeculativeDecoding",
@@ -1887,7 +1887,7 @@
           "url": "https://arxiv.org/pdf/2612.47059v1"
         }
       ],
-      "generated_at": "2026-12-30T13:24:07.212595"
+      "generated_at": "2027-01-02T12:48:15.137863"
     }
   },
   {
@@ -2039,26 +2039,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-29-nature-sampling_global_atmospheric_states_at_the_kilometre_scale_with_denoising_diffusi.yaml",
     "infographic": {
-      "key_insight": "Denoising diffusion offers a way to generate global atmospheric states at kilometre-scale resolution. The approach complements traditional climate simulation while accommodating incomplete and heterogeneous training data.",
-      "problem_solved": "Characterizing the atmosphere at high resolution worldwide is challenging, especially when available training data have gaps or come from different sources.",
+      "key_insight": "Denoising diffusion offers a complementary way to sample global atmospheric states at kilometre-scale resolution. The paper highlights the potential to learn from incomplete, heterogeneous data rather than relying solely on traditional simulation.",
+      "problem_solved": "Characterizing the global atmosphere at high resolution is computationally demanding, while available training data can be incomplete and inconsistent across sources.",
       "method": [
-        "Use a denoising diffusion model to sample atmospheric states by progressively transforming noise into structured fields.",
-        "Scale generative modelling to global coverage at kilometre-scale resolution.",
-        "Train with incomplete and heterogeneous data rather than requiring a uniform, fully observed dataset."
+        "Use a denoising diffusion generative model to sample atmospheric states.",
+        "Learn from incomplete and heterogeneous atmospheric data.",
+        "Scale generation to global coverage at kilometre-scale resolution."
       ],
-      "impact": "For AI/ML practitioners, the paper highlights diffusion modelling as a tool for high-resolution Earth-system applications with imperfect data. Generated atmospheric samples offer a complementary resource to traditional simulations, not a demonstrated replacement.",
+      "impact": "For AI/ML practitioners, this illustrates how generative models can complement physical simulation in large-scale scientific applications. The supplied abstract does not report quantitative performance or computational savings.",
       "visual_elements": [
-        "Noise-to-atmosphere sequence illustrating progressive denoising.",
-        "Globe with a zoomed-in kilometre-scale grid to convey coverage and resolution.",
-        "Multiple partially observed data layers feeding into one generative model.",
-        "Side-by-side schematic of traditional simulation and generative sampling as complementary approaches."
+        "Globe with a magnified kilometre-scale grid to illustrate spatial resolution.",
+        "Noise-to-atmosphere sequence showing the diffusion denoising process.",
+        "Multiple patchy data layers feeding into one generative model.",
+        "Parallel pathways showing physical simulation and generative sampling as complementary approaches."
       ],
       "hashtags": [
         "#DiffusionModels",
-        "#ClimateAI",
         "#GenerativeAI",
         "#AtmosphericScience",
-        "#EarthSystemModeling"
+        "#ClimateModeling",
+        "#AIForScience"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -2078,7 +2078,7 @@
           "url": "https://doi.org/10.1038/s42256-026-01343-4"
         }
       ],
-      "generated_at": "2027-01-01T14:10:56.925348"
+      "generated_at": "2027-01-02T12:48:00.941055"
     }
   },
   {
@@ -2652,26 +2652,26 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-28-arxiv-beyond_benchmark_scores_a_paired_audit_of_acceptance_and_correctness_after_fine.yaml",
     "infographic": {
-      "key_insight": "A better benchmark score can hide worse answer accuracy. On GSM8K, fine-tuning Gemma 2 2B increased evaluator-accepted correct responses by 9.11 percentage points while reducing extracted-answer accuracy by 10.89 points.",
-      "problem_solved": "Benchmark scores can conflate whether an evaluator accepts a response with whether its answer is correct, obscuring regressions after fine-tuning.",
+      "key_insight": "A higher benchmark score can hide worse answers. On GSM8K, fine-tuning Gemma 2 2B increased evaluator-accepted correct responses by 9.11 percentage points while reducing extracted-answer accuracy by 10.89 points.",
+      "problem_solved": "Benchmark scores can conflate evaluator acceptance with answer correctness, obscuring whether fine-tuning actually improves accuracy.",
       "method": [
         "Introduce the Paired Acceptance-Correctness Audit (PACA) to compare responses before and after supervised fine-tuning.",
-        "Pair responses to the same questions and track evaluator acceptance separately from answer correctness.",
-        "Compare changes in joint success—responses both accepted and marked correct—with changes in extracted-answer accuracy."
+        "Pair responses to the same questions and track evaluator acceptance and answer correctness separately.",
+        "Compare joint success—responses both accepted and marked correct—with extracted-answer accuracy."
       ],
-      "impact": "Practitioners should audit acceptance and correctness separately before declaring fine-tuning a success. Paired evaluation can expose accuracy losses that an improved headline score conceals.",
+      "impact": "Practitioners should audit acceptance and correctness separately rather than treating benchmark gains as proof of improved accuracy. Paired evaluation can reveal regressions hidden by aggregate scores.",
       "visual_elements": [
         "Diverging bar chart: joint success +9.11 percentage points versus extracted-answer accuracy −10.89 points.",
-        "Before-and-after diagram showing paired responses to the same question.",
-        "A 2×2 grid separating accepted/rejected responses from correct/incorrect answers.",
-        "Split dashboard with separate gauges for evaluator acceptance and answer correctness."
+        "Before-and-after diagram connecting responses to the same question across fine-tuning.",
+        "Acceptance-by-correctness matrix showing four possible response outcomes.",
+        "Two-channel evaluation diagram separating evaluator acceptance from answer correctness."
       ],
       "hashtags": [
         "#LLMEvaluation",
         "#FineTuning",
-        "#SmallLanguageModels",
         "#Benchmarking",
-        "#AIResearch"
+        "#ModelAuditing",
+        "#SmallLanguageModels"
       ],
       "model": "gpt-6.1-sol",
       "service_tier": "ultrafast",
@@ -2687,7 +2687,7 @@
           "url": "https://arxiv.org/pdf/2612.45380v1"
         }
       ],
-      "generated_at": "2026-12-31T13:40:21.185607"
+      "generated_at": "2027-01-02T12:48:02.526614"
     }
   },
   {
@@ -2713,24 +2713,24 @@
     ],
     "source_file": "papers/weekly/2026-W52/2026-12-28-arxiv-rope_filter_identifying_long_range_dependencies_for_long_context_data_selection.yaml",
     "infographic": {
-      "key_insight": "Longer training sequences do not automatically teach models to use information across long distances. RoPE-Filter focuses on identifying data with genuine long-range dependencies rather than selecting data by length alone.",
-      "problem_solved": "Extending an LLM’s context window requires useful long-context training data, but sequence length alone is an unreliable indicator of whether that data teaches long-range reasoning.",
+      "key_insight": "Longer training sequences do not automatically teach AI models to connect information across long distances. RoPE-Filter focuses on identifying data with strong long-range dependencies, introducing Frequency-band Selection Gain (FSG) as a distance-resolved measure.",
+      "problem_solved": "Selecting useful data for extending language-model context windows, rather than relying on sequence length alone.",
       "method": [
-        "Introduce Frequency-band Selection Gain (FSG), a distance-resolved measure examining individual rotary positional embedding (RoPE) frequency bands.",
-        "Use this frequency-based perspective to identify long-range dependencies and guide long-context data selection."
+        "Introduce FSG to measure effects associated with individual rotary position embedding (RoPE) frequency bands across distances.",
+        "Use long-range dependency signals to guide long-context data selection, as indicated by the paper's title and available abstract."
       ],
-      "impact": "This approach could help practitioners prioritize more useful data for long-context continued pretraining. The supplied abstract is truncated, so experimental gains and implementation details cannot be confirmed.",
+      "impact": "Dependency-aware data selection could make long-context continued pretraining more targeted. The provided abstract is truncated, so specific implementation details and measured improvements cannot be confirmed.",
       "visual_elements": [
-        "Side-by-side sequences: equally long text with weak versus strong connections between distant passages.",
-        "RoPE frequency-band diagram paired with a token-distance axis.",
-        "Conceptual heatmap showing dependency signals across frequency bands and distances.",
-        "Selection pipeline: candidate documents → RoPE-Filter/FSG → long-context training data."
+        "Side-by-side examples: a long sequence with weak connections versus one with meaningful links across distant passages.",
+        "A RoPE frequency-band × token-distance heatmap illustrating the distance-resolved FSG concept.",
+        "A selection pipeline: candidate documents → dependency assessment → selected long-context training data.",
+        "A context-window diagram with arcs connecting related information far apart."
       ],
       "hashtags": [
         "#LongContext",
         "#LargeLanguageModels",
-        "#RoPE",
         "#DataSelection",
+        "#RoPE",
         "#ContinuedPretraining"
       ],
       "model": "gpt-6.1-sol",
@@ -2747,7 +2747,7 @@
           "url": "https://arxiv.org/pdf/2612.45342v1"
         }
       ],
-      "generated_at": "2026-12-31T13:40:23.863960"
+      "generated_at": "2027-01-02T12:48:08.998170"
     }
   },
   {
